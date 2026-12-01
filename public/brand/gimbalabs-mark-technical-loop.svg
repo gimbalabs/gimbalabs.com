@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 30 400 330" width="1200" height="990" role="img" aria-label="Gimbalabs mark, drawn as a technical construction">
+<title>Gimbalabs mark: technical construction</title>
+<defs>
+  <clipPath id="markclip"><path d="M249.48 65.00 L239.36 92.21 L269.75 148.48 L251.72 172.04 L261.49 148.52 L230.49 98.10 L172.71 98.10 L145.80 147.93 L174.52 194.63 L233.15 194.63 L249.48 175.93 L241.45 199.44 L273.80 259.33 L236.48 320.00 L166.61 319.02 L146.66 274.97 L171.76 310.03 L230.26 309.21 L257.20 259.33 L228.48 212.63 L164.14 212.63 L129.20 147.93 L166.49 87.31 L231.06 87.31 Z"/></clipPath>
+</defs>
+<style>
+  text{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00DCC8}
+  .console text{font-size:7px;fill-opacity:.8}
+  .lbl{font-size:6.2px;fill-opacity:.85}
+  .thin{fill:none;stroke:#00DCC8;stroke-width:.8;stroke-dasharray:1;}
+@keyframes hexA{0.000%{stroke-dashoffset:1;opacity:1} 5.000%{stroke-dashoffset:1;opacity:1} 17.500%{stroke-dashoffset:0;opacity:1} 55.000%{stroke-dashoffset:0;opacity:1} 62.500%{stroke-dashoffset:0;opacity:0.22} 93.750%{stroke-dashoffset:0;opacity:0.22} 94.000%{stroke-dashoffset:1;opacity:1} 100.000%{stroke-dashoffset:1;opacity:1}}
+@keyframes hexB{0.000%{stroke-dashoffset:1;opacity:1} 8.750%{stroke-dashoffset:1;opacity:1} 21.250%{stroke-dashoffset:0;opacity:1} 55.000%{stroke-dashoffset:0;opacity:1} 62.500%{stroke-dashoffset:0;opacity:0.22} 93.750%{stroke-dashoffset:0;opacity:0.22} 94.000%{stroke-dashoffset:1;opacity:1} 100.000%{stroke-dashoffset:1;opacity:1}}
+@keyframes centres{0.000%{opacity:0} 18.750%{opacity:0} 23.750%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes radius{0.000%{stroke-dashoffset:1;opacity:1} 20.000%{stroke-dashoffset:1;opacity:1} 25.000%{stroke-dashoffset:0;opacity:1} 55.000%{stroke-dashoffset:0;opacity:1} 62.500%{stroke-dashoffset:0;opacity:0} 93.750%{stroke-dashoffset:0;opacity:0} 94.000%{stroke-dashoffset:1;opacity:1} 100.000%{stroke-dashoffset:1;opacity:1}}
+@keyframes art{0%{opacity:1} 86.250%{opacity:1} 93.750%{opacity:0} 94.000%{opacity:1} 100%{opacity:1}}
+@keyframes dim{0.000%{stroke-dashoffset:1;opacity:1} 22.500%{stroke-dashoffset:1;opacity:1} 31.250%{stroke-dashoffset:0;opacity:1} 55.000%{stroke-dashoffset:0;opacity:1} 62.500%{stroke-dashoffset:0;opacity:0} 93.750%{stroke-dashoffset:0;opacity:0} 94.000%{stroke-dashoffset:1;opacity:1} 100.000%{stroke-dashoffset:1;opacity:1}}
+@keyframes dimlabel{0.000%{opacity:0} 27.500%{opacity:0} 32.500%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes trace{0.000%{stroke-dashoffset:1;opacity:1} 27.500%{stroke-dashoffset:1;opacity:1} 45.000%{stroke-dashoffset:0;opacity:1} 53.750%{stroke-dashoffset:0;opacity:1} 60.000%{stroke-dashoffset:0;opacity:0} 93.750%{stroke-dashoffset:0;opacity:0} 94.000%{stroke-dashoffset:1;opacity:1} 100.000%{stroke-dashoffset:1;opacity:1}}
+@keyframes v0{0.000%{opacity:0} 27.500%{opacity:0} 28.500%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v1{0.000%{opacity:0} 28.229%{opacity:0} 29.229%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v2{0.000%{opacity:0} 28.958%{opacity:0} 29.958%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v3{0.000%{opacity:0} 29.688%{opacity:0} 30.688%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v4{0.000%{opacity:0} 30.417%{opacity:0} 31.417%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v5{0.000%{opacity:0} 31.146%{opacity:0} 32.146%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v6{0.000%{opacity:0} 31.875%{opacity:0} 32.875%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v7{0.000%{opacity:0} 32.604%{opacity:0} 33.604%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v8{0.000%{opacity:0} 33.333%{opacity:0} 34.333%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v9{0.000%{opacity:0} 34.062%{opacity:0} 35.062%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v10{0.000%{opacity:0} 34.792%{opacity:0} 35.792%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v11{0.000%{opacity:0} 35.521%{opacity:0} 36.521%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v12{0.000%{opacity:0} 36.250%{opacity:0} 37.250%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v13{0.000%{opacity:0} 36.979%{opacity:0} 37.979%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v14{0.000%{opacity:0} 37.708%{opacity:0} 38.708%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v15{0.000%{opacity:0} 38.438%{opacity:0} 39.438%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v16{0.000%{opacity:0} 39.167%{opacity:0} 40.167%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v17{0.000%{opacity:0} 39.896%{opacity:0} 40.896%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v18{0.000%{opacity:0} 40.625%{opacity:0} 41.625%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v19{0.000%{opacity:0} 41.354%{opacity:0} 42.354%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v20{0.000%{opacity:0} 42.083%{opacity:0} 43.083%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v21{0.000%{opacity:0} 42.812%{opacity:0} 43.812%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v22{0.000%{opacity:0} 43.542%{opacity:0} 44.542%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes v23{0.000%{opacity:0} 44.271%{opacity:0} 45.271%{opacity:1} 55.000%{opacity:1} 62.500%{opacity:0} 93.750%{opacity:0} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes wipe{0.000%{transform:scaleY(0)} 45.000%{transform:scaleY(0)} 55.000%{transform:scaleY(1)} 93.750%{transform:scaleY(1)} 94.000%{transform:scaleY(0)} 100.000%{transform:scaleY(0)}}
+@keyframes scan{0.000%{transform:translateY(0);opacity:0} 44.375%{transform:translateY(0);opacity:0} 45.000%{transform:translateY(0);opacity:1} 55.000%{transform:translateY(-262px);opacity:1} 57.500%{transform:translateY(-262px);opacity:0} 93.750%{transform:translateY(-262px);opacity:0} 94.000%{transform:translateY(0);opacity:0} 100.000%{transform:translateY(0);opacity:0}}
+@keyframes l0{0.000%{opacity:0} 1.250%{opacity:0} 1.875%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l1{0.000%{opacity:0} 5.000%{opacity:0} 5.625%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l2{0.000%{opacity:0} 8.750%{opacity:0} 9.375%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l3{0.000%{opacity:0} 22.500%{opacity:0} 23.125%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l4{0.000%{opacity:0} 27.500%{opacity:0} 28.125%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l5{0.000%{opacity:0} 45.000%{opacity:0} 45.625%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes l6{0.000%{opacity:0} 57.500%{opacity:0} 58.125%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+@keyframes caption{0.000%{opacity:0} 57.500%{opacity:0} 65.000%{opacity:1} 93.750%{opacity:1} 94.000%{opacity:0} 100.000%{opacity:0}}
+.hexA{animation:hexA 8.0s linear infinite both;}
+.hexB{animation:hexB 8.0s linear infinite both;}
+.centres{animation:centres 8.0s linear infinite both;}
+.radius{animation:radius 8.0s linear infinite both;}
+.art{animation:art 8.0s linear infinite both}
+.dim{animation:dim 8.0s linear infinite both;}
+.dimlabel{animation:dimlabel 8.0s linear infinite both;}
+.trace{animation:trace 8.0s linear infinite both;}
+.v0{animation:v0 8.0s linear infinite both;}
+.v1{animation:v1 8.0s linear infinite both;}
+.v2{animation:v2 8.0s linear infinite both;}
+.v3{animation:v3 8.0s linear infinite both;}
+.v4{animation:v4 8.0s linear infinite both;}
+.v5{animation:v5 8.0s linear infinite both;}
+.v6{animation:v6 8.0s linear infinite both;}
+.v7{animation:v7 8.0s linear infinite both;}
+.v8{animation:v8 8.0s linear infinite both;}
+.v9{animation:v9 8.0s linear infinite both;}
+.v10{animation:v10 8.0s linear infinite both;}
+.v11{animation:v11 8.0s linear infinite both;}
+.v12{animation:v12 8.0s linear infinite both;}
+.v13{animation:v13 8.0s linear infinite both;}
+.v14{animation:v14 8.0s linear infinite both;}
+.v15{animation:v15 8.0s linear infinite both;}
+.v16{animation:v16 8.0s linear infinite both;}
+.v17{animation:v17 8.0s linear infinite both;}
+.v18{animation:v18 8.0s linear infinite both;}
+.v19{animation:v19 8.0s linear infinite both;}
+.v20{animation:v20 8.0s linear infinite both;}
+.v21{animation:v21 8.0s linear infinite both;}
+.v22{animation:v22 8.0s linear infinite both;}
+.v23{animation:v23 8.0s linear infinite both;}
+.wipe{animation:wipe 8.0s linear infinite both;transform-box:fill-box;transform-origin:50% 100%;}
+.scan{animation:scan 8.0s linear infinite both;}
+.l0{animation:l0 8.0s linear infinite both;}
+.l1{animation:l1 8.0s linear infinite both;}
+.l2{animation:l2 8.0s linear infinite both;}
+.l3{animation:l3 8.0s linear infinite both;}
+.l4{animation:l4 8.0s linear infinite both;}
+.l5{animation:l5 8.0s linear infinite both;}
+.l6{animation:l6 8.0s linear infinite both;}
+.caption{animation:caption 8.0s linear infinite both;}
+</style>
+<g class="art">
+<g class="console"><text class="l0" x="0" y="58">> lattice 60°</text><text class="l1" x="0" y="69">> hex A  c(199.3,146.9) r69</text><text class="l2" x="0" y="80">> hex B  c(202.8,260.2) r69</text><text class="l3" x="0" y="91">> dims  x=65  255×145  120°</text><text class="l4" x="0" y="102">> trace g  24 vertices</text><text class="l5" x="0" y="113">> fill  #00DCC8</text><text class="l6" x="0" y="124">> done</text></g>
+<polygon class="hexA thin" pathLength="1" points="164.86,87.31 233.66,87.31 268.06,146.89 233.66,206.47 164.86,206.47 130.46,146.89" stroke-opacity=".55"/>
+<polygon class="hexB thin" pathLength="1" points="168.40,200.60 237.20,200.60 271.60,260.18 237.20,319.76 168.40,319.76 134.00,260.18" stroke-opacity=".55"/>
+<g class="centres" stroke="#00DCC8" stroke-width=".6" fill="none" stroke-opacity=".8">
+  <path d="M195.3 146.9h8M199.3 142.9v8"/><circle cx="199.3" cy="146.9" r="1.4"/>
+  <path d="M198.8 260.2h8M202.8 256.2v8"/><circle cx="202.8" cy="260.2" r="1.4"/>
+  <text class="lbl" x="172" y="142" stroke="none">A</text><text class="lbl" x="176" y="255" stroke="none">B</text>
+</g>
+<line class="radius thin" pathLength="1" x1="199.3" y1="146.9" x2="268.06" y2="146.9" stroke-opacity=".7"/>
+<line class="radius thin" pathLength="1" x1="202.8" y1="260.2" x2="271.60" y2="260.2" stroke-opacity=".7"/>
+<g class="dims">
+  <path class="dim thin" pathLength="1" d="M166.5 76H231.1M166.5 72v8M231.1 72v8"/>
+  <path class="dim thin" pathLength="1" d="M296 65V320M292 65h8M292 320h8"/>
+  <path class="dim thin" pathLength="1" d="M129.2 340H273.8M129.2 336v8M273.8 336v8"/>
+  <path class="dim thin" pathLength="1" d="M140.5 129 A22 22 0 0 0 140.5 167"/>
+  <text class="dimlabel lbl" x="187" y="71">x = 65</text>
+  <text class="dimlabel lbl" x="301" y="196">255</text>
+  <text class="dimlabel lbl" x="192" y="352">145</text>
+  <text class="dimlabel lbl" x="104" y="151">120°</text>
+  <text class="dimlabel lbl" x="235" y="144">r 69</text>
+  <text class="dimlabel lbl" x="238" y="257">r 69</text>
+</g>
+<path class="trace thin" pathLength="1" d="M249.48 65.00 L239.36 92.21 L269.75 148.48 L251.72 172.04 L261.49 148.52 L230.49 98.10 L172.71 98.10 L145.80 147.93 L174.52 194.63 L233.15 194.63 L249.48 175.93 L241.45 199.44 L273.80 259.33 L236.48 320.00 L166.61 319.02 L146.66 274.97 L171.76 310.03 L230.26 309.21 L257.20 259.33 L228.48 212.63 L164.14 212.63 L129.20 147.93 L166.49 87.31 L231.06 87.31 Z" stroke-width="1.1"/>
+<g><rect class="v0" x="247.88" y="63.40" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v1" x="237.76" y="90.61" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v2" x="268.15" y="146.88" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v3" x="250.12" y="170.44" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v4" x="259.89" y="146.92" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v5" x="228.89" y="96.50" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v6" x="171.11" y="96.50" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v7" x="144.20" y="146.33" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v8" x="172.92" y="193.03" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v9" x="231.55" y="193.03" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v10" x="247.88" y="174.33" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v11" x="239.85" y="197.84" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v12" x="272.20" y="257.73" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v13" x="234.88" y="318.40" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v14" x="165.01" y="317.42" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v15" x="145.06" y="273.37" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v16" x="170.16" y="308.43" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v17" x="228.66" y="307.61" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v18" x="255.60" y="257.73" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v19" x="226.88" y="211.03" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v20" x="162.54" y="211.03" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v21" x="127.60" y="146.33" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v22" x="164.89" y="85.71" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/><rect class="v23" x="229.46" y="85.71" width="3.2" height="3.2" fill="none" stroke="#00DCC8" stroke-width=".7"/></g>
+<g clip-path="url(#markclip)"><rect class="wipe" x="125" y="60" width="155" height="265" fill="#00DCC8"/></g>
+<line class="scan" x1="110" y1="324" x2="290" y2="324" stroke="#00DCC8" stroke-width="1" stroke-opacity=".9"/>
+<g class="caption"><text class="lbl" x="0" y="338">GIMBALABS / MARK</text><text class="lbl" x="0" y="348" fill-opacity=".6">24 VERTICES · 2 HEX CELLS · #00DCC8</text></g>
+</g>
+</svg>
