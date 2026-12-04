@@ -1,0 +1,72 @@
+SUSTAINABILITY HACKATHON — CURRENT LOCAL REVIEW
+
+Route: /sustainabilityhackathon
+Intended production URL: https://gimbalabs.com/sustainabilityhackathon
+Implemented for review; public deployment is outside this change.
+
+Latest refinements
+- Event name and "An initiative by Gimbalabs" now share the compact top bar.
+  The duplicate event label and attribution were removed from the hero.
+- Header is approximately 57px on desktop, down from 88px. Navigation and
+  Register remain available with usable touch targets and a quiet outline.
+- Section gaps are roughly halved, with anchor offsets adjusted to the header.
+- Headings now read "From January to June", "What participation involves",
+  and "Program rules and documentation". FAQ introduction: "About taking part".
+- The supplied studio is a continuous backdrop through the page. Plaster,
+  copper and dark reading surfaces vary by chapter, with quiet local texture.
+- Only the costs chapter retains an arched inset of the artwork. Repeated
+  framed studio images were removed from Rules and FAQ. Rules use a flat
+  reference sheet; FAQ uses a dark, two-column desktop layout and one column
+  on mobile. Sponsors combine the visible studio with a copper reading plane.
+- Manual scene choices and their illustrative-studio caption are removed.
+  The opening progresses automatically through three states once, completing
+  its transitions within five seconds. Subsequent state changes follow the
+  reading position. No repeating timer or continuous camera movement.
+- Reduced motion uses the calm opening state without scene transitions.
+  The scene is decorative and does not announce automatic changes.
+
+Files
+  src/pages/sustainabilityhackathon.tsx
+  src/styles/sustainabilityhackathon.module.css
+  src/data/sustainability-hackathon.ts
+  src/lib/sustainability-hackathon.ts — confirmed external destinations go here
+  public/images/sustainability-hackathon/after-you-leave.webp
+  design-reference/after-you-leave/ — supplied handoff and visual reference
+
+Verification
+  PASS: npm run build (static/prerendered route), npm run typecheck,
+    formatting, and git diff --check.
+  PASS: all 216 handoff content lines, allowing the two requested editorial
+    heading changes and the moved attribution; no missing program copy.
+  PASS: automatic opening sequence 0 -> 1 -> 2, with no clicks.
+  PASS: all chapter scene mappings and directly linked section navigation.
+  PASS: keyboard contents menu, Escape/focus return, and native FAQ expansion.
+  PASS: desktop and mobile layouts, including 320px and 390px widths,
+    without horizontal overflow. Primary reading text remains at least 16px.
+  PASS: script-blocked preview (CSP script-src 'none'): attribution, contents,
+    section links, all 17 FAQs, and keyboard expansion remain usable.
+  PASS: no production browser runtime errors.
+  Existing build warnings remain in _document.tsx, calendar.tsx and piece-of-pie.tsx.
+
+Verification limits
+  Browser reduced-motion and text-size emulation were unavailable. The reduced-
+  motion media rules and preference handling were inspected. An actual 200%
+  browser zoom test was not verified; narrow-screen reflow was checked.
+
+Remaining destinations
+  Confirmed registration form, sponsorship contact and official hackathon
+  GitHub URLs are still needed in src/lib/sustainability-hackathon.ts.
+  Until populated, the page clearly states that these destinations are not
+  available. No submission backend or fake success state was introduced.
+
+Current screenshots: refinements/
+  desktop-opening.jpg
+  desktop-materials.jpg
+  desktop-sponsors.jpg
+  desktop-faq.jpg
+  mobile-opening.jpg
+  mobile-faq.jpg
+The screenshots/ directory records the original implementation before feedback.
+
+The pre-existing tsconfig.json edit is preserved. No packages, shared site
+styles, or existing routes were changed.
