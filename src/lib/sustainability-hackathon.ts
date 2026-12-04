@@ -1,0 +1,11 @@
+// Populate these when the program destinations are confirmed.
+// Keep null values until then; the page renders an honest unavailable state.
+export const sustainabilityHackathonLinks: {
+  registration: string | null;
+  sponsorship: string | null;
+  repository: string | null;
+} = {
+  registration: null,
+  sponsorship: null,
+  repository: null,
+};

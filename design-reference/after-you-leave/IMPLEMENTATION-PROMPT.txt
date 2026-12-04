@@ -1,0 +1,630 @@
+Implement the selected “After You Leave” direction for the Sustainability Hackathon website using the revised copy included below.
+
+Act as an experienced art director, accessibility-minded UX designer, and frontend developer. Work in the actual repository and deliver a working local implementation. This is the implementation phase: the creative direction has been chosen. Do not restart the five-direction exploration or produce another concept presentation.
+
+1. START WITH THE REPOSITORY AND THE REFERENCE
+
+Read the repository instructions, inspect the existing site and available assets, and identify its established entry points and development commands before editing. Follow its conventions and preserve unrelated changes. Implement the site with semantic HTML, CSS, and small amounts of JavaScript; retain an existing framework if the repository already requires it, but do not introduce a new framework or a 3D engine to reproduce this reference. The result must remain suitable for static hosting.
+
+The supplied reference bundle is expected at design-reference/after-you-leave/. If it was placed elsewhere, locate these filenames before assuming the assets are missing:
+
+- reference/01-after-you-leave.html
+- reference/01-after-you-leave.css
+- reference/01-after-you-leave.js
+- reference/common.css
+- reference/common.js
+- reference/assets/after-you-leave.webp
+- reference/states/after-you-leave-01.jpg
+- reference/states/after-you-leave-02.jpg
+- reference/states/after-you-leave-03.jpg
+- UPDATED-CONTENT.txt
+
+Open the reference in the browser and inspect all three states. Read the source to understand the layered image, lighting, fragmentation, and timing. The artwork is an original local asset supplied for this design. Use it as the visual anchor. Do not substitute a stock office image, a generic illustration, or an unrelated generated background. If the reference asset genuinely is unavailable, identify the missing file and request it; do not claim a faithful implementation with a substitute.
+
+2. CONTENT AUTHORITY
+
+The revised content between BEGIN UPDATED WEBSITE COPY and END UPDATED WEBSITE COPY below is the content authority for this implementation. It is also supplied as UPDATED-CONTENT.txt. Use its wording, facts, examples, and distinctions. Markdown indicates semantic structure and emphasis; do not display Markdown formatting characters as literal website copy.
+
+Do not bring facts or sample content forward from older drafts or prototypes. In particular:
+
+- Participants may enter up to THREE projects; each project requires its own intake and applicable requirements.
+- Meetings happen once every TWO WEEKS; at least TWO meetings must be attended.
+- Monthly blog posts must be publicly accessible without a paywall and accompanied by a social update.
+- Personal financial information and verification evidence are shared PRIVATELY with administrators. Public updates concern experiments, experiences, progress, and lessons.
+- The supplied 2,000 ADA amount is the REWARD. Do not turn it into a minimum sustainability target: the revised copy does not specify a numeric minimum target.
+- Meeting the agreed target for TWO CONSECUTIVE MONTHS is required for reward qualification, together with applicable requirements and successful verification.
+- Every participant submits a final blog post or report, including participants who do not achieve their goal.
+- Rewards are issued after successful verification, while funds last. Participation never guarantees a reward.
+- Keep January–June and up to 30 active teams. Do not invent a year, deadline, meeting calendar, sponsor, reward pool, certificate, or additional commitment.
+- The new fictional photography example is February: 15 businesses approached, five responses, three conversations, two trials, and an unsustainable original pricing/delivery model. Do not reuse the old example's dollar amounts or different customer counts.
+
+Retain the distinction between individual/team participation and project-level intake. Do not silently reinterpret the copy as establishing a per-person or per-project reward allocation beyond what it actually says. If repository documentation explicitly contradicts this revised brief, identify the precise conflict rather than silently changing the brief or inventing a compromise.
+
+Sustainability means financial and operational continuity. Do not introduce environmental imagery or cryptocurrency/blockchain positioning. ADA appears only where the supplied financial/reward copy needs it. Attribute the initiative to Gimbalabs as written; do not impose the Gimbalabs brand kit on this independent identity.
+
+3. PRESERVE THE SELECTED ART DIRECTION
+
+The identity is an inhabited architectural stage whose appearance changes as we consider what supports the work. Preserve:
+
+- The warm terracotta/copper, chalk-plaster, deep-brown atmosphere and restrained cobalt detail of the original studio artwork.
+- The suspended architectural section, worktable, tools, long light, depth, and sense of existing work already in progress.
+- Restrained editorial serif display type, a clear sans-serif reading layer, and occasional small monospaced labels.
+- The cinematic composition, considered negative space, and quiet material texture.
+- Three connected readings of the same activity: the visible work; the less-visible costs and labor; and an adapted arrangement that still requires real evidence.
+- Gentle changes in light, image registration, and selected architectural fragments rather than arbitrary floating decorations.
+
+“After You Leave” is the internal direction name, not the public event name or the website's headline. The public opening must use:
+
+Sustainability Hackathon
+An initiative by Gimbalabs
+What if your project can pay for itself?
+A six-month experiment in making your work financially sustainable.
+
+Use the rest of the supplied opening copy and registration action as well. Do not retain “Experiential studies,” “01 of 05,” “An interactive experiment,” the prototype's hero sentence, or the comparison-gallery navigation in the production experience.
+
+Do not let the scene suggest passive income, work without people, a prescribed business model, or guaranteed success. Sustaining necessary human labor is part of the idea. Treat the studio as an illustrative setting that welcomes software projects, shops, consulting, education, community activities, and other eligible work too.
+
+4. MAKE THE SECTION ACCESS STRAIGHTFORWARD
+
+The architectural experience must enrich a conventional, reliable route through the information. No required content or action may depend on discovering a hotspot, playing through the scene, waiting for a timer, dragging an object, hovering, or finishing an animation.
+
+Use an ordinary vertically scrollable document with real sections and stable anchor URLs. Do not copy the prototype's global overflow:hidden, full-screen-only content positioning, or fixed-height reading area. A viewport-height opening and a clipped decorative scene layer are fine; long text must expand naturally and stay readable.
+
+Provide a compact, persistent navigation bar. Keep high-priority links such as Overview, Timeline, Rules, FAQ, and Register visible where space permits. Add an unmistakably labeled “All sections” or “Contents” control listing EVERY main section by name. At narrower widths, use one clearly labeled menu containing the same links. No icon-only mystery navigation.
+
+Every main section must be reachable directly in one selection from the open contents menu, without traversing a cinematic sequence. Registration must remain easy to find at any reading position. Use text labels that match the section headings. Show the current location without relying on color alone. Header offsets must not hide anchor headings; deep links, refresh, and browser back/forward must behave normally.
+
+Use this default reading order and these stable IDs, unless the existing repository requires equivalent paths:
+
+1. Opening — #home
+2. Overview — #overview
+3. Minimum Viable Sustainability — #minimum-viable-sustainability
+4. Who is it for? — #who-is-it-for
+5. How it works — #how-it-works
+6. Timeline — #timeline
+7. Build in Public — #build-in-public
+8. Fictional monthly example and corresponding social post — #monthly-example
+9. Rules of participation — #rules
+10. Rewards — #rewards
+11. Sponsors — #sponsors
+12. Frequently Asked Questions — #faq
+13. Registration — #registration
+14. Source of Truth — #source-of-truth
+
+Keep all supplied sections. The example may sit within the Build in Public chapter, but give it its own direct link. Make the footer links work as well.
+
+5. ADAPT THE EXPERIENCE TO THE REVISED FLOW
+
+Opening: establish the selected stage immediately, together with the actual event identity, supplied headline, short explanation, January–June / 30-team facts, and clear registration action. Visitors should understand the opportunity without touching the artwork.
+
+Overview, Minimum Viable Sustainability, and eligibility: progressively reveal why the activity needs support. Reinterpret the subtle cost/labor traces from the reference through the revised copy; do not introduce a bar chart or financial simulator. Eligibility must remain a scannable list.
+
+How it works and Timeline: provide a clear reading of the participation flow and the shared cadence. Separate the six-month program window from the repeatable activities within it. Do not assign mandatory business tactics to particular months or turn the six process steps into a rigid methodology.
+
+Build in Public and the example: provide a generous editorial reading area. Label the example as fictional. Present the complete supplied blog update and its corresponding social post as related pieces with different hierarchy. Preserve the privacy explanation prominently. Do not demand public receipts, revenue figures, or other financial evidence.
+
+Rules and Rewards: make these dependable reference sections with clear numbering, readable conditions, and direct links. Keep the two-consecutive-month requirement, private verification, funding availability, and non-guaranteed reward easy to find together. A dramatic light change must never change their legibility.
+
+Sponsors: use the supplied invitation and leave room for actual confirmed sponsors. Do not fill the area with invented logos, endorsements, packages, or commitments.
+
+FAQ: show every supplied question and answer. Native disclosure elements or a well-implemented accordion are acceptable, with clear controls and a logical reading order. Answers must remain accessible without custom JavaScript.
+
+Registration: show the three supplied intake steps and the external-form destination when provided. The website does not need to collect personal or financial information itself. Do not create a new backend or a fake successful submission flow.
+
+Source of Truth: provide a prominent, plainly labeled official-repository destination when it exists. The exact repository URL has deliberately not been supplied yet.
+
+Across the document, use one shared visual environment and a coherent material language. Let the stage recede behind quieter reading surfaces for dense copy. Architectural planes, warm paper/chalk surfaces, editorial rules, light, and spacing can connect chapters. Avoid a repeated grid of identical cards. Do not force every section into the same layout or place paragraphs of text over busy photographic detail.
+
+The optional three-state interaction can live in the opening or a contained narrative passage. Give it named controls and a skip/read route. Section navigation always takes priority and cancels an in-progress scene transition when appropriate. Do not tie unrelated section links to “success” states. A changed visual arrangement is a hypothesis, not proof of sustainability.
+
+6. ACCESSIBILITY, RESPONSIVENESS, AND MOTION
+
+- Use semantic headings, landmarks, lists, links, buttons, and a skip-to-content link. Keep the event's public headline in the appropriate heading hierarchy; do not render required text inside an image or canvas.
+- Keep a logical DOM and keyboard reading order regardless of the visual composition. Every interaction must work with keyboard and touch. There must be no keyboard trap or drag-only requirement.
+- Make text and controls clearly legible against every background state. Use quiet surfaces or local shading where necessary. Do not copy the prototype's tiny production text sizes. Body copy should be comfortable to read, generally at least 16 CSS pixels with sensible line length and spacing.
+- Give controls visible focus, meaningful accessible names, and sufficiently generous touch targets. Make menu expansion and FAQ state clear. Avoid announcing every clock tick or animation frame to screen readers.
+- Respect prefers-reduced-motion and provide a calm, static equivalent. No automatic, continuous camera movement, flashing, scroll hijacking, custom cursor dependency, or compulsory timed waiting.
+- Keep the complete content and anchor navigation useful with JavaScript disabled. Only optional scene enhancement should depend on JavaScript.
+- On mobile, art-direct the scene crop and simplify the decorative layers. Let the content grow vertically. Do not shrink the desktop composition into unreadable miniature text or cover reading content with persistent controls.
+- Keep background layers out of the pointer path and reading order. Ensure section navigation remains available when the optional scene is paused or fails.
+- Use the supplied compressed image asset and local resources. Reuse a scene layer rather than loading large duplicate images for each section. Avoid unnecessary runtime dependencies and continuous rendering loops.
+
+7. DESTINATIONS AND UNFINISHED INTEGRATIONS
+
+Registration-form, sponsorship-contact, and official-GitHub URLs have not been supplied. Keep them in one small configuration location that is easy to populate.
+
+Do not fabricate destinations, email addresses, or external services. Do not use dead href="#" links or javascript:void(0). Until real URLs exist, the opening/header registration link should still take visitors to #registration. Destination-specific actions inside their sections should have an honest, brief unavailable state rather than pretend to work. Keep implementation/configuration instructions out of public-facing copy.
+
+The sample social post's [blog link] is illustrative. It may link to the on-page fictional monthly example; it must not pretend that the fictional participant has a real published article elsewhere.
+
+8. WORK THROUGH TO A REVIEWABLE RESULT
+
+Implement the design in the repo rather than stopping after a plan. Preserve all revised content. Make ordinary layout decisions yourself within this brief; do not ask me to choose new concepts, colors, or type directions again.
+
+Use the Codex browser when available to inspect the local result. Verify:
+
+- Every navigation item and footer link reaches the correct section, including direct hash URLs.
+- Registration is discoverable without experiencing the animation.
+- All supplied copy is present, including the complete FAQ, fictional blog/social pair, privacy language, multiple-project rule, attendance requirement, and reward conditions.
+- Keyboard menu/FAQ use, visible focus, touch-sized controls, and logical heading order.
+- Mobile, tablet, desktop, increased text size/zoom, reduced motion, and JavaScript-disabled reading.
+- No clipped content, unreadable overlays, horizontal overflow, broken assets, invented live links, or browser runtime errors.
+
+Capture desktop and mobile screenshots of the opening and representative reading/reference sections. Check all three scene states. Use the repo's existing relevant checks and meaningful interaction checks rather than adding tests that simply restate CSS or implementation details.
+
+Deliver the working local implementation, a short description of the resulting reading/navigation flow, the files changed, verification performed, screenshots, and the real URLs still needed. This brief authorizes implementation for review, not a new public deployment.
+
+BEGIN UPDATED WEBSITE COPY
+
+# Sustainability Hackathon
+
+An initiative by Gimbalabs
+
+## What if your project can pay for itself?
+
+A six-month experiment in making your work financially sustainable.
+
+Bring an existing activity. Explore ways to sustain it. Experiment, adapt, and learn alongside others.
+
+January — June · Up to 30 active teams
+
+**Register to participate →**
+
+---
+
+# Overview
+
+## A different kind of hackathon.
+
+Starting something is one challenge. Finding a way to sustain it is another.
+
+Many worthwhile businesses, projects, and activities rely on personal savings, irregular income, voluntary work, or temporary funding to keep going.
+
+What would it take for them to continue?
+
+The Sustainability Hackathon is a six-month initiative dedicated to exploring that question through real-world experimentation.
+
+Participants define their own financial sustainability goals, experiment with ways to achieve them, and document what they learn along the way.
+
+There is no prescribed business model, methodology, or set of tools.
+
+**Your activity. Your goals. Your experiments.**
+
+---
+
+# Minimum Viable Sustainability
+
+## How much is enough?
+
+Sustainability means different things to different people.
+
+For one person, it might mean covering the cost of running a product. For another, it might mean paying for equipment, supporting a team, or earning enough to dedicate more time to their work.
+
+We call this Minimum Viable Sustainability.
+
+### Understand your costs.
+
+What does your activity need to continue?
+
+Consider your operating expenses, resources, time, and personal income requirements.
+
+### Find what can sustain them.
+
+What repeatable sources of income or financial support could meet those needs?
+
+Customers, subscriptions, services, sales, supporters, or something entirely different.
+
+### Define your goal.
+
+Establish a measurable financial sustainability target based on the needs of your activity, in consultation with the hackathon administrators.
+
+The objective is not necessarily to maximize revenue or grow as quickly as possible.
+
+It is to find a financially viable way to continue doing what you do.
+
+---
+
+# Who is it for?
+
+## Bring what you already do.
+
+You don't need to start something new.
+
+The hackathon is designed for people who have an existing activity and want to find a way to make it financially sustainable.
+
+- Small businesses
+- Independent software products
+- Open-source projects
+- Photography and creative practices
+- Online stores
+- Consulting services
+- Educational initiatives
+- Community projects
+- Other income-generating activities
+
+You can participate individually or as a team.
+
+What matters is your willingness to experiment, learn, and work towards financial sustainability.
+
+---
+
+# How it works
+
+## Define. Experiment. Learn. Adapt.
+
+### 01 — Define your goal
+
+Understand your financial needs and establish a measurable sustainability target through an intake interview.
+
+### 02 — Experiment
+
+Explore ways to generate repeatable income or financial support. Test your assumptions in the real world.
+
+### 03 — Learn together
+
+Connect with other participants through biweekly meetings and our shared Slack community. Exchange experiences, questions, and ideas.
+
+### 04 — Document
+
+Share your experiments, accomplishments, setbacks, and lessons through monthly blog posts and social media updates.
+
+### 05 — Adapt
+
+Build on what works. Reconsider what doesn't. Change direction when necessary.
+
+### 06 — Demonstrate sustainability
+
+Meet your agreed financial sustainability target for two consecutive months and submit evidence for verification.
+
+**Progress doesn't have to follow a straight line.**
+
+---
+
+# Timeline
+
+## Six months. Your own path.
+
+January — June
+
+There is no single path to sustainability. Each participant follows their own journey, supported by a shared rhythm of experimentation, documentation, and learning.
+
+### Getting started
+
+- Registration
+- Intake interview
+- Sustainability goal-setting
+- Cohort onboarding
+
+### January — June
+
+- Ongoing experiments
+- Biweekly cohort meetings
+- Monthly blog posts
+- Monthly social media updates
+- Ongoing discussions and feedback through Slack
+- Sustainability verification as participants reach their goals
+
+### Closing the cohort
+
+- Final blog post or report
+- Reflection on experiments and outcomes
+- Collective learning and discussion
+
+The hackathon lasts six months. The goal is for your work to continue beyond it.
+
+---
+
+# Build in Public
+
+## Share the process, not just the outcome.
+
+Every experiment creates knowledge.
+
+An approach that works can inspire someone else. An approach that fails can help others avoid the same mistakes.
+
+Throughout the hackathon, participants document their journeys through monthly blog posts and corresponding social media updates.
+
+### What should you share?
+
+- What experiments did you conduct?
+- What did you do this month?
+- What accomplishments did you achieve?
+- What challenges or setbacks did you encounter?
+- What did you learn?
+- What are you going to do next?
+
+There is no prescribed writing style.
+
+Publish your blog post on any publicly accessible website where readers can access it without a paywall.
+
+Your financial details do not need to be made public. Financial information required for intake and verification is shared privately with the hackathon administrators.
+
+---
+
+# An example of building in public
+
+The following is a fictional example of a participant's monthly update.
+
+## Can occasional bookings become repeatable income?
+
+**Activity:** Independent photography business
+
+**Month:** February
+
+### The experiment
+
+Our photography business relies on occasional bookings, making it difficult to predict our income.
+
+This month, we wanted to find out whether local businesses would be interested in recurring photography services.
+
+### What we did
+
+We created two photography packages and approached 15 local businesses.
+
+Five responded, three agreed to a conversation, and two signed up for a trial.
+
+### Accomplishments
+
+We found businesses willing to try our recurring service and established our first ongoing customer relationships.
+
+### Challenges and setbacks
+
+Our packages required more editing time than expected.
+
+Some customers also needed photography less frequently than we had initially assumed.
+
+Our original pricing and delivery model were not sustainable.
+
+### What we learned
+
+Generating repeatable income is only part of the challenge.
+
+We also need to understand how much time and effort it takes to deliver the service.
+
+### What's next?
+
+Next month, we will simplify our packages, revisit our pricing, and explore whether quarterly services better suit some customers.
+
+We haven't reached our sustainability goal yet, but we have a clearer idea of what to try next.
+
+---
+
+## Corresponding social media post
+
+Can occasional photography bookings become repeatable income?
+
+This month: 15 businesses approached, 2 trials, and a pricing setback.
+
+Next: simpler packages and a better delivery model.
+
+Read our experiment: [blog link]
+
+\#SustainabilityHackathon
+
+---
+
+# Rules of participation
+
+## 01. Bring an existing activity.
+
+Participants must bring an existing business, project, service, or other activity they want to make financially sustainable.
+
+## 02. Complete the intake process.
+
+Every participating project must complete the intake process and establish an agreed financial sustainability target with the hackathon administrators.
+
+## 03. Choose your own approach.
+
+Participants are free to choose their business models, tools, platforms, and methods.
+
+## 04. Multiple projects are welcome.
+
+A participant may enter up to three projects. Each project must complete its own intake process and meet the applicable program requirements.
+
+## 05. Adapt when necessary.
+
+Participants may change their approach throughout the hackathon.
+
+A substantial change in business direction requires a new intake interview.
+
+## 06. Stay connected.
+
+Cohort meetings take place once every two weeks.
+
+Participants must attend at least two meetings during the hackathon.
+
+Slack is available throughout the program for ongoing communication and collaboration.
+
+## 07. Document your progress.
+
+Publish a monthly blog post and a corresponding social media update throughout the hackathon.
+
+Blog posts must be publicly accessible without a paywall.
+
+## 08. Demonstrate financial sustainability.
+
+To qualify for a reward, participants must meet their agreed financial sustainability target for two consecutive months.
+
+Supporting evidence must be submitted privately to the hackathon administrators for verification.
+
+## 09. Submit a final report.
+
+Every participant must submit a final blog post or report documenting their journey, experiments, lessons, and outcomes, regardless of whether they achieved their sustainability goal.
+
+## 10. Verification and approval.
+
+The hackathon administrators review submitted evidence and determine whether the applicable program requirements have been satisfied.
+
+Final approval is subject to their review.
+
+**Read the official program rules on GitHub →**
+
+---
+
+# Rewards
+
+## Make it sustainable.
+
+Participants who successfully demonstrate financial sustainability and satisfy the program requirements are eligible for a reward of:
+
+**2,000 ADA**
+
+### Qualification
+
+- Meet your agreed sustainability target for two consecutive months.
+- Fulfill the applicable participation and documentation requirements.
+- Submit supporting evidence for verification.
+
+Supporting evidence may include receipts, payment records, customer acquisition information, product or service details, and an account of how the activity reached its sustainability goal.
+
+The hackathon administrators review the evidence and determine whether the requirements have been satisfied.
+
+Financial evidence is submitted privately.
+
+Rewards are issued following successful verification, while funds last.
+
+Participation does not guarantee a reward.
+
+---
+
+# Sponsors
+
+## Help sustainable work continue.
+
+Independent businesses, creators, and projects need more than opportunities to get started.
+
+They need opportunities to experiment, learn, adapt, and find ways to sustain themselves.
+
+The Sustainability Hackathon brings together people exploring these challenges across different activities and industries.
+
+By supporting the initiative, sponsors help create an environment for real-world experimentation, sustainable economic activity, and shared learning.
+
+The knowledge generated through the hackathon becomes a resource for others facing similar challenges.
+
+**Interested in supporting the initiative?**
+
+Become a sponsor →
+
+---
+
+# Frequently Asked Questions
+
+### Do I need to start a new business?
+
+No. Bring an existing business, project, service, or activity you want to make financially sustainable.
+
+### Do I need technical skills?
+
+No. The hackathon is open to a broad range of activities and industries.
+
+### Can I participate individually?
+
+Yes. You can participate individually or as a team.
+
+### Can I bring more than one project?
+
+Yes. Participants may currently enter up to three projects. Each project must meet the applicable program requirements.
+
+### Does everyone have the same sustainability target?
+
+No. Your sustainability target is based on the needs of your activity and is agreed upon during the intake process.
+
+### Do I need to follow a particular business framework?
+
+No. You are free to choose your own methods, tools, and approaches.
+
+### Can I change my business direction?
+
+Yes. Experimentation and adaptation are encouraged. A substantial change in direction requires a new intake interview.
+
+### How often do participants meet?
+
+Cohort meetings take place once every two weeks. Participants must attend at least two meetings during the hackathon.
+
+### Where should I publish my monthly blog posts?
+
+You can publish on any publicly accessible website, provided the content can be accessed without a paywall.
+
+### Do I need to publish my financial information?
+
+No. Your financial information is shared privately with the hackathon administrators as part of the intake and verification processes.
+
+Public documentation focuses on your experiments, experiences, progress, and lessons.
+
+### What happens if I don't reach my sustainability goal?
+
+Experimentation does not guarantee success.
+
+You are still expected to document your journey and submit a final report. Your experiences and lessons remain valuable to the wider community.
+
+### How do I qualify for a reward?
+
+Meet your agreed sustainability target for two consecutive months, fulfill the applicable program requirements, and submit evidence for verification.
+
+### What evidence do I need to provide?
+
+Evidence may include receipts, transaction records, customer acquisition information, product or service details, and documentation of how you achieved your sustainability target.
+
+The administrators review each submission and determine whether the requirements have been met.
+
+### When are rewards issued?
+
+Rewards are issued following successful verification, while funds last.
+
+### Is a reward guaranteed?
+
+No. Rewards are subject to successful verification, fulfillment of program requirements, and the availability of funds.
+
+### How many teams can participate?
+
+The cohort supports up to 30 active teams.
+
+### Where can I find the official rules?
+
+The official GitHub repository serves as the source of truth for the hackathon's rules and program documentation.
+
+---
+
+# Registration
+
+## What would you like to sustain?
+
+Bring your activity, your questions, and your willingness to experiment.
+
+### Step 01 — Tell us about your activity.
+
+Complete the registration form with your contact information, project name, description, expenses, and financial sustainability needs.
+
+### Step 02 — Define your goal.
+
+Participate in an intake interview with the hackathon administrators to establish your sustainability target.
+
+### Step 03 — Join the cohort.
+
+Following approval, join our Slack community and begin your journey alongside other participants.
+
+**Register to participate →**
+
+Up to 30 active teams.
+
+---
+
+# Source of Truth
+
+## Open documentation. Clear expectations.
+
+Our official GitHub repository contains the program rules, requirements, and supporting documentation.
+
+As the program evolves, the repository serves as the authoritative source of information.
+
+**Explore the GitHub repository ↗**
+
+---
+
+Sustainability Hackathon
+
+An initiative by Gimbalabs
+
+Registration · Overview · Timeline · Rules · Sponsors · FAQ · GitHub
+
+END UPDATED WEBSITE COPY

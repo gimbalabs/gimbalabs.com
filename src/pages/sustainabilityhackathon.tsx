@@ -1,0 +1,656 @@
+import Head from "next/head";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  hackathonSections,
+  type ContentBlock,
+  type HackathonSection,
+} from "~/data/sustainability-hackathon";
+import { sustainabilityHackathonLinks } from "~/lib/sustainability-hackathon";
+import styles from "~/styles/sustainabilityhackathon.module.css";
+
+// The same room follows the reading flow; these are visual states, not outcomes.
+const chapterScenes: Record<string, number> = {
+  "minimum-viable-sustainability": 1,
+  "how-it-works": 2,
+  timeline: 2,
+  "build-in-public": 1,
+  "monthly-example": 2,
+  rules: 1,
+  rewards: 2,
+  sponsors: 2,
+  registration: 2,
+};
+
+function richText(text: string): ReactNode {
+  return text.split(/(\*\*.*?\*\*|\[blog link\])/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    if (part === "[blog link]") {
+      return (
+        <a key={index} href="#monthly-example">
+          blog link
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+function Destination({
+  kind,
+  children,
+}: {
+  kind: keyof typeof sustainabilityHackathonLinks;
+  children: ReactNode;
+}) {
+  const url = sustainabilityHackathonLinks[kind];
+  const unavailable = {
+    registration: "The registration form is not available yet.",
+    sponsorship: "Sponsorship contact details are not available yet.",
+    repository: "The official repository link is not available yet.",
+  };
+  return url ? (
+    <a className={styles.button} href={url}>
+      {children}
+    </a>
+  ) : (
+    <div className={styles.unavailable}>
+      <span className={styles.unavailableLabel}>{children}</span>
+      <p>{unavailable[kind]}</p>
+    </div>
+  );
+}
+
+function Blocks({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => {
+        if (block.type === "list") {
+          return (
+            <ul key={index}>
+              {block.items.map((item) => (
+                <li key={item}>{richText(item)}</li>
+              ))}
+            </ul>
+          );
+        }
+        const text = block.text.replace(/[→↗]/g, "").trim();
+        if (
+          text.includes("Read the official program rules on GitHub") ||
+          text.includes("Explore the GitHub repository")
+        ) {
+          return (
+            <Destination key={index} kind="repository">
+              {richText(text)}
+            </Destination>
+          );
+        }
+        if (text === "Become a sponsor") {
+          return (
+            <Destination key={index} kind="sponsorship">
+              {text}
+            </Destination>
+          );
+        }
+        if (text === "**Register to participate**") {
+          return (
+            <Destination key={index} kind="registration">
+              Register to participate
+            </Destination>
+          );
+        }
+        if (block.type === "heading") {
+          return block.level === 2 ? (
+            <h3 key={index} className={styles.displayHeading}>
+              {richText(text)}
+            </h3>
+          ) : (
+            <h4 key={index} className={styles.subheading}>
+              {richText(text)}
+            </h4>
+          );
+        }
+        return <p key={index}>{richText(text)}</p>;
+      })}
+    </>
+  );
+}
+
+function section(id: string): HackathonSection {
+  const result = hackathonSections.find((item) => item.id === id);
+  if (!result) throw new Error(`Missing hackathon section: ${id}`);
+  return result;
+}
+
+function grouped(blocks: ContentBlock[], level: number) {
+  const lead: ContentBlock[] = [];
+  const groups: { title: string; blocks: ContentBlock[] }[] = [];
+  for (const block of blocks) {
+    if (block.type === "heading" && block.level === level) {
+      groups.push({ title: block.text, blocks: [] });
+    } else {
+      const last = groups.at(-1);
+      if (last) last.blocks.push(block);
+      else lead.push(block);
+    }
+  }
+  return { lead, groups };
+}
+
+function Chapter({
+  id,
+  tone = "paper",
+  className = "",
+  children,
+}: {
+  id: string;
+  tone?: "paper" | "dark" | "copper";
+  className?: string;
+  children?: ReactNode;
+}) {
+  const item = section(id);
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`${styles.chapter} ${styles[tone]} ${className}`}
+    >
+      <div className={styles.chapterInner}>
+        <h2 className={styles.sectionLabel} id={`${id}-heading`}>
+          {item.title}
+        </h2>
+        {children ?? (
+          <div className={styles.prose}>
+            <Blocks blocks={item.blocks} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function SustainabilityHackathon() {
+  const [scene, setScene] = useState(0);
+  const [current, setCurrent] = useState("home");
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const introductionPlayed = useRef(false);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setScene(0);
+      return;
+    }
+    if (current !== "home") {
+      setScene(chapterScenes[current] ?? 0);
+      return;
+    }
+    setScene(0);
+    if (introductionPlayed.current || document.hidden) return;
+
+    // One short introduction, ending within five seconds. Never a repeating loop.
+    const timers = [
+      window.setTimeout(() => setScene(1), 1400),
+      window.setTimeout(() => {
+        setScene(2);
+        introductionPlayed.current = true;
+      }, 3000),
+    ];
+    const stop = () => timers.forEach((timer) => window.clearTimeout(timer));
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [current, reducedMotion]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const chapters = Array.from(
+      root.querySelectorAll<HTMLElement>("main > section[id]"),
+    );
+    const updateCurrent = () => {
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        setCurrent(chapters.at(-1)?.id ?? "home");
+        return;
+      }
+      const currentChapter = chapters
+        .filter((item) => item.getBoundingClientRect().top <= 150)
+        .at(-1);
+      setCurrent(currentChapter?.id ?? "home");
+    };
+    const observer = new IntersectionObserver(updateCurrent, {
+      rootMargin: "-90px 0px -55% 0px",
+      threshold: [0, 0.1, 1],
+    });
+    chapters.forEach((item) => observer.observe(item));
+    updateCurrent();
+    const closeMenu = () => {
+      if (menuRef.current) menuRef.current.open = false;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuRef.current?.open) {
+        closeMenu();
+        menuRef.current?.querySelector("summary")?.focus();
+      }
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('a[href^="#"]')) {
+        closeMenu();
+      } else if (menuRef.current && !menuRef.current.contains(target))
+        closeMenu();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", updateCurrent);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", updateCurrent);
+    };
+  }, []);
+
+  const priorityLinks = ["overview", "timeline", "rules", "faq"];
+  const needs = grouped(section("minimum-viable-sustainability").blocks, 3);
+  const process = grouped(section("how-it-works").blocks, 3);
+  const timeline = grouped(section("timeline").blocks, 3);
+  const example = grouped(section("monthly-example").blocks, 2);
+  const rules = grouped(section("rules").blocks, 2);
+  const faqs = grouped(section("faq").blocks, 3);
+  const registration = grouped(section("registration").blocks, 3);
+  const ruleAction =
+    rules.groups
+      .at(-1)
+      ?.blocks.filter(
+        (block) =>
+          block.type === "paragraph" &&
+          block.text.includes("Read the official"),
+      ) ?? [];
+
+  return (
+    <>
+      <Head>
+        <title>Sustainability Hackathon · An initiative by Gimbalabs</title>
+        <meta
+          name="description"
+          content="What if your project can pay for itself? A six-month experiment in making your work financially sustainable. January–June. Up to 30 active teams."
+        />
+        <link
+          rel="canonical"
+          href="https://gimbalabs.com/sustainabilityhackathon"
+        />
+        <meta property="og:title" content="Sustainability Hackathon" />
+        <meta
+          property="og:description"
+          content="A six-month experiment in making your work financially sustainable. An initiative by Gimbalabs."
+        />
+        <meta
+          property="og:url"
+          content="https://gimbalabs.com/sustainabilityhackathon"
+        />
+        <meta
+          property="og:image"
+          content="https://gimbalabs.com/images/sustainability-hackathon/after-you-leave.webp"
+        />
+        <meta name="twitter:title" content="Sustainability Hackathon" />
+        <meta
+          name="twitter:description"
+          content="What if your project can pay for itself? A six-month experiment in financial sustainability."
+        />
+        <meta
+          name="twitter:image"
+          content="https://gimbalabs.com/images/sustainability-hackathon/after-you-leave.webp"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/sustainability-hackathon/after-you-leave.webp"
+        />
+      </Head>
+      <div ref={rootRef} className={styles.page}>
+        <div
+          className={styles.environment}
+          data-scene={scene}
+          aria-hidden="true"
+        >
+          <div className={styles.sceneImage} />
+          <div className={styles.fragments}>
+            {[0, 1, 2, 3, 4].map((index) => (
+              <div
+                key={index}
+                className={styles.fragment}
+                style={{
+                  clipPath: `polygon(${index * 20}% 0, ${(index + 1) * 20}% 0, ${(index + 1) * 20}% 100%, ${index * 20}% 100%)`,
+                }}
+              />
+            ))}
+          </div>
+          <div className={styles.lightBeam} />
+          <div className={styles.traces}>
+            <span>preparation</span>
+            <span>rent</span>
+            <span>the hours between</span>
+          </div>
+          <div className={styles.grain} />
+        </div>
+        <a className={styles.skipLink} href="#overview">
+          Skip to content
+        </a>
+        <header className={styles.header}>
+          <a
+            className={styles.wordmark}
+            href="#home"
+            aria-label="Sustainability Hackathon — Opening"
+          >
+            <span className={styles.wordmarkTitle}>
+              Sustainability Hackathon
+              <span className={styles.wordmarkDot}>.</span>
+            </span>
+            <span className={styles.wordmarkAttribution}>
+              An initiative by Gimbalabs
+            </span>
+          </a>
+          <nav className={styles.navigation} aria-label="Main sections">
+            <div className={styles.priorityLinks}>
+              {priorityLinks.map((id) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={current === id ? "location" : undefined}
+                >
+                  {id === "rules"
+                    ? "Rules"
+                    : id === "faq"
+                      ? "FAQ"
+                      : section(id).title}
+                </a>
+              ))}
+            </div>
+            <details className={styles.contents} ref={menuRef}>
+              <summary>
+                Contents{" "}
+                <span aria-hidden="true" className={styles.menuGlyph}>
+                  <i />
+                  <i />
+                </span>
+              </summary>
+              <nav className={styles.contentsPanel} aria-label="All sections">
+                <p className={styles.contentsTitle}>Contents</p>
+                {hackathonSections.map((item) => (
+                  <a
+                    href={`#${item.id}`}
+                    key={item.id}
+                    aria-current={current === item.id ? "location" : undefined}
+                  >
+                    <span>{item.id === "home" ? "Opening" : item.title}</span>
+                    {current === item.id && (
+                      <span className={styles.currentLocation}>
+                        You are here
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </nav>
+            </details>
+            <a
+              href="#registration"
+              className={styles.headerRegister}
+              aria-current={current === "registration" ? "location" : undefined}
+            >
+              Register
+            </a>
+          </nav>
+        </header>
+        <main id="main-content">
+          <section
+            id="home"
+            aria-labelledby="hackathon-headline"
+            className={styles.hero}
+          >
+            <div className={styles.heroContent}>
+              <h1 id="hackathon-headline">
+                What if your project can <em>pay for itself?</em>
+              </h1>
+              <p className={styles.heroLead}>
+                A six-month experiment in making your work financially
+                sustainable.
+              </p>
+              <p className={styles.heroDescription}>
+                Bring an existing activity. Explore ways to sustain it.
+                Experiment, adapt, and learn alongside others.
+              </p>
+              <p className={styles.heroFacts}>
+                January — June <span aria-hidden="true">·</span> Up to 30 active
+                teams
+              </p>
+              <div className={styles.heroActions}>
+                <a href="#registration" className={styles.button}>
+                  Register to participate
+                </a>
+                <a className={styles.textLink} href="#overview">
+                  Explore the hackathon
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <Chapter id="overview" tone="dark" className={styles.overview} />
+
+          <Chapter id="minimum-viable-sustainability" className={styles.needs}>
+            <div className={styles.chapterLead}>
+              <Blocks blocks={needs.lead} />
+            </div>
+            <div className={styles.needsList}>
+              {needs.groups.map((group) => (
+                <div key={group.title}>
+                  <h4>{group.title}</h4>
+                  <Blocks blocks={group.blocks} />
+                </div>
+              ))}
+            </div>
+          </Chapter>
+
+          <Chapter
+            id="who-is-it-for"
+            tone="copper"
+            className={styles.eligibility}
+          />
+
+          <Chapter id="how-it-works" tone="dark" className={styles.process}>
+            <div className={styles.chapterLead}>
+              <Blocks blocks={process.lead} />
+            </div>
+            <ol className={styles.processList}>
+              {process.groups.map((group) => (
+                <li key={group.title}>
+                  <h4>{group.title}</h4>
+                  <Blocks blocks={group.blocks} />
+                </li>
+              ))}
+            </ol>
+          </Chapter>
+
+          <Chapter id="timeline" className={styles.timeline}>
+            <div className={styles.chapterLead}>
+              <Blocks blocks={timeline.lead} />
+            </div>
+            <div className={styles.timelineGroups}>
+              {timeline.groups.map((group) => (
+                <div key={group.title}>
+                  <h4>{group.title}</h4>
+                  <Blocks blocks={group.blocks} />
+                </div>
+              ))}
+            </div>
+          </Chapter>
+
+          <Chapter
+            id="build-in-public"
+            tone="dark"
+            className={styles.buildPublic}
+          />
+
+          <Chapter id="monthly-example" className={styles.example}>
+            <div className={styles.exampleLabel}>
+              <Blocks blocks={example.lead} />
+            </div>
+            <div className={styles.exampleLayout}>
+              <article
+                className={styles.blogExample}
+                aria-labelledby="example-blog-title"
+              >
+                <h3 className={styles.displayHeading} id="example-blog-title">
+                  {example.groups[0]?.title}
+                </h3>
+                <Blocks blocks={example.groups[0]?.blocks ?? []} />
+              </article>
+              <aside
+                className={styles.socialExample}
+                aria-labelledby="example-social-title"
+              >
+                <span className={styles.socialMark} aria-hidden="true">
+                  “
+                </span>
+                <h3 id="example-social-title">{example.groups[1]?.title}</h3>
+                <Blocks blocks={example.groups[1]?.blocks ?? []} />
+              </aside>
+            </div>
+          </Chapter>
+
+          <Chapter id="rules" className={styles.rules}>
+            <div className={styles.referenceLayout}>
+              <div className={styles.referenceAside}>
+                <p className={styles.referenceTitle}>
+                  What participation involves
+                </p>
+                <Blocks blocks={ruleAction} />
+              </div>
+              <ol className={styles.rulesList}>
+                {rules.groups.map((group) => (
+                  <li key={group.title}>
+                    <h3>{group.title}</h3>
+                    <Blocks
+                      blocks={group.blocks.filter(
+                        (block) =>
+                          !(
+                            block.type === "paragraph" &&
+                            block.text.includes("Read the official")
+                          ),
+                      )}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Chapter>
+
+          <Chapter id="rewards" tone="dark" className={styles.rewards} />
+
+          <Chapter id="sponsors" tone="copper" className={styles.sponsors} />
+
+          <Chapter id="faq" tone="dark" className={styles.faq}>
+            <div className={styles.referenceLayout}>
+              <div className={styles.referenceAside}>
+                <p className={styles.referenceTitle}>About taking part</p>
+              </div>
+              <div className={styles.faqList}>
+                {faqs.groups.map((group) => (
+                  <details key={group.title}>
+                    <summary>
+                      <h3>{group.title}</h3>
+                      <span
+                        className={styles.disclosureIcon}
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <div>
+                      <Blocks blocks={group.blocks} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </Chapter>
+
+          <Chapter
+            id="registration"
+            tone="dark"
+            className={styles.registration}
+          >
+            <div className={styles.registrationLayout}>
+              <div className={styles.chapterLead}>
+                <Blocks blocks={registration.lead} />
+                <Destination kind="registration">
+                  Register to participate
+                </Destination>
+                <p className={styles.registrationLimit}>
+                  Up to 30 active teams.
+                </p>
+              </div>
+              <ol className={styles.registrationSteps}>
+                {registration.groups.map((group) => (
+                  <li key={group.title}>
+                    <h4>{group.title}</h4>
+                    <Blocks
+                      blocks={group.blocks.filter(
+                        (block) =>
+                          !(
+                            block.type === "paragraph" &&
+                            (block.text.includes("Register to participate") ||
+                              block.text === "Up to 30 active teams.")
+                          ),
+                      )}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Chapter>
+
+          <Chapter id="source-of-truth" tone="dark" className={styles.source} />
+        </main>
+        <footer className={styles.footer}>
+          <div>
+            <p>Sustainability Hackathon</p>
+            <p>
+              An initiative by <Link href="/">Gimbalabs</Link>
+            </p>
+          </div>
+          <nav aria-label="Footer">
+            <a href="#registration">Registration</a>
+            <a href="#overview">Overview</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#rules">Rules</a>
+            <a href="#sponsors">Sponsors</a>
+            <a href="#faq">FAQ</a>
+            <a href="#source-of-truth">GitHub</a>
+          </nav>
+          <a className={styles.backToTop} href="#home">
+            Back to opening
+          </a>
+        </footer>
+      </div>
+    </>
+  );
+}
