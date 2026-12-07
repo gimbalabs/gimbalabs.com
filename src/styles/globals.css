@@ -4,31 +4,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: 'Cera Pro';
-  src: url('/fonts/Cera-Pro-Regular.woff2') format('woff2');
+  font-family: "Cera Pro";
+  src: url("/fonts/Cera-Pro-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Cera Pro';
-  src: url('/fonts/Cera-Pro-Bold.woff2') format('woff2');
+  font-family: "Cera Pro";
+  src: url("/fonts/Cera-Pro-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: 'Cera Pro', var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: var(--font-geist-sans), "Cera Pro", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cera Pro", var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -47,95 +48,336 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  --radius: 0.5rem;
+  --gl-abyss-navy: #070E2B;
+  --gl-abyss-elevated: #0C1742;
+  --gl-dark-blue: #001E64;
+  --gl-cobalt-grid: #032A79;
+  --gl-teal: #00DCC8;
+  --gl-turquoise-d: #00C3B4;
+  --gl-teal-deep: #008578;
+  --gl-lattice-cyan: #69C6C7;
+  --gl-paper: #F8F7F2;
+  --gl-paper-warm: #EFECE3;
+  --gl-ink: #0F172A;
+  --gl-ink-secondary: #3E4C63;
+  --gl-ink-muted-dark: #B8C7E6;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #F8F7F2;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #001E64;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFECE3;
+  --secondary-foreground: #0F172A;
+  --muted: #EFECE3;
+  --muted-foreground: #3E4C63;
+  --accent: #00DCC8;
+  --accent-foreground: #070E2B;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(0, 30, 100, 0.14);
+  --input: rgba(0, 30, 100, 0.22);
+  --ring: #008578;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #008578 #F8F7F2;
+  }
   body {
-    @apply bg-background text-foreground;
+    background-color: #F8F7F2;
+    color: #0F172A;
+    @apply antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #00DCC8;
+    color: #070E2B;
+  }
+}
+
+.font-display {
+  font-family: "Cera Pro", var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.gl-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #00DCC8;
+  color: #070E2B;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.gl-skip-link:focus {
+  left: 16px;
+  outline: 2px solid #001E64;
+  outline-offset: 2px;
+}
+
+.gl-card-link {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.gl-card-link:hover {
+  transform: translateY(-2px);
+  border-color: #008578;
+}
+
+.gl-hairline-cell {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.gl-btn-step {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.gl-btn-step:hover {
+  transform: translateY(-1px);
+}
+
+.gl-btn-step:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Telemyr-inspired Swiss gallery display scale with tight negative tracking */
+.gl-display-xl {
+  font-family: "Cera Pro", var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.gl-display-lg {
+  font-family: "Cera Pro", var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gl-display-md {
+  font-family: "Cera Pro", var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@keyframes gl-rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gl-enter {
+  animation: gl-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.gl-enter-2 { animation-delay: 80ms; }
+.gl-enter-3 { animation-delay: 160ms; }
+.gl-enter-4 { animation-delay: 240ms; }
+
+.gl-photo-frame {
+  overflow: hidden;
+}
+.gl-photo-frame img {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .gl-photo-frame img,
+.gl-photo-frame:hover img {
+  transform: scale(1.025);
+}
+
+@keyframes gl-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 220, 200, 0.55); }
+  60% { box-shadow: 0 0 0 6px rgba(0, 220, 200, 0); }
+}
+.gl-live-dot {
+  animation: gl-pulse 2.2s ease-out infinite;
+}
+
+/* Telemyr-inspired Iconsax hero animations: staggered birth + idle living motion */
+@keyframes gl-hero-birth-kf {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.gl-hero-birth {
+  animation: gl-hero-birth-kf 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gl-hero-cap-kf {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.85px) rotate(-1.5deg); }
+}
+.gl-hero-pbl-cap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-cap-kf 3.8s ease-in-out infinite;
+}
+
+@keyframes gl-hero-tassel-kf {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+.gl-hero-pbl-tassel {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: gl-hero-tassel-kf 3.1s ease-in-out infinite;
+}
+
+@keyframes gl-hero-bracket-l-kf {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-0.75px); }
+}
+@keyframes gl-hero-bracket-r-kf {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.75px); }
+}
+@keyframes gl-hero-slash-kf {
+  0%, 100% { transform: scaleY(1); opacity: 0.92; }
+  50% { transform: scaleY(1.08); opacity: 1; }
+}
+.gl-hero-plutus-l {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-bracket-l-kf 3.4s ease-in-out infinite;
+}
+.gl-hero-plutus-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-bracket-r-kf 3.4s ease-in-out infinite;
+}
+.gl-hero-plutus-slash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-slash-kf 2.8s ease-in-out infinite;
+}
+
+@keyframes gl-hero-cloud-kf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.9px); }
+}
+@keyframes gl-hero-node-kf {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.gl-hero-dand-cloud {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-cloud-kf 4.2s ease-in-out infinite;
+}
+.gl-hero-dand-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-node-kf 2.6s ease-in-out infinite;
+}
+
+@keyframes gl-hero-cal-body-kf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7px); }
+}
+@keyframes gl-hero-cal-dot-kf {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  45% { transform: scale(1.32); opacity: 1; }
+}
+.gl-hero-cal-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-cal-body-kf 4s ease-in-out infinite;
+}
+.gl-hero-cal-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gl-hero-cal-dot-kf 2.6s ease-in-out infinite;
+}
+.gl-hero-cal-dot-2 {
+  animation-delay: 0.45s;
+}
+.gl-hero-cal-dot-3 {
+  animation-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gl-card-link,
+  .gl-btn-step,
+  .gl-photo-frame img {
+    transition: none !important;
+  }
+  .gl-enter,
+  .gl-live-dot,
+  .gl-hero-birth,
+  .gl-hero-pbl-cap,
+  .gl-hero-pbl-tassel,
+  .gl-hero-plutus-l,
+  .gl-hero-plutus-r,
+  .gl-hero-plutus-slash,
+  .gl-hero-dand-cloud,
+  .gl-hero-dand-node,
+  .gl-hero-cal-body,
+  .gl-hero-cal-dot {
+    animation: none !important;
+  }
+  .group:hover .gl-photo-frame img,
+  .gl-photo-frame:hover img {
+    transform: none !important;
+  }
+  .gl-card-link:hover,
+  .gl-btn-step:hover,
+  .gl-btn-step:active {
+    transform: none !important;
   }
 }

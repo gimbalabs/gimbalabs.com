@@ -1,64 +1,71 @@
-import Head from "next/head";
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "~/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { SiteLayout } from "~/components/site/SiteLayout";
+import { PageHero } from "~/components/site/PageHero";
+import { TouchpointsTable } from "~/components/site/TouchpointsTable";
+import { COMMUNITY_LINKS } from "~/data/site-content";
 
-export default function Dandelion() {
+export default function CalendarPage() {
   return (
-    <>
-      <Head>
-        <title>The Calendar - Gimbalabs</title>
-        <meta
-          name="description"
-          content="The Gimbalabs Calendar of events - including Open Spaces and Live Coding"
-        />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      <main className="relative min-h-screen">
-        <Image
-          src="/gimbalabs_with_background_context.jpg"
-          alt="Gimbalabs Background"
-          fill
-          className="object-cover"
-          priority
-          quality={25}
-        />
-        <Link
-          href="/"
-          className="absolute top-8 left-1/2 z-20 block -translate-x-1/2 rounded-full bg-white/10 p-3 backdrop-blur-sm transition-all hover:bg-white/20"
-          aria-label="Home"
-        >
-          <svg
-            className="h-8 w-8 text-white"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-          </svg>
-        </Link>
-        <div className="relative z-10 flex min-h-screen items-center justify-center md:justify-end">
-          <div className="w-full px-4 md:pr-8 lg:pr-16">
-            <h1 className="text-center text-6xl font-bold tracking-tight text-white drop-shadow-2xl sm:text-7xl md:text-right md:text-8xl">
-              Calendar
-            </h1>
-            <div className="mt-8 flex justify-center md:justify-end">
-              {/* calendar iFrame */}
-              <div style={{ width: "100%", height: "80vh" }}>
-                <iframe
-                  src="https://teamup.com/ksby8g73om81ffxs8s?view=w&disableSidepanel=1&showHeader=0&showProfileAndInfo=0"
-                  width="100%"
-                  height="100%"
-                  frameBorder="0"
-                />
-              </div>
+    <SiteLayout
+      title="Community Calendar — Gimbalabs"
+      description="The Gimbalabs Calendar of weekly events — Open Spaces, Playground, PPBL Office Hours, Live Coding, and Dandelion Sync."
+      activeSection="calendar"
+    >
+      <PageHero
+        sideImage="/images/site/open-spaces-call.jpg"
+        sideImagePosition="object-[70%_center]"
+        title="Community Calendar"
+        subtitle="Whether you're a seasoned developer or a community member with big ideas, we've got weekly events for you."
+        description="Join live sessions across timezones. All times are shown in UTC and published on our shared Teamup schedule."
+        badgeText="Weekly Builder Calls"
+        theme="csk"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calendar" }]}
+        actions={[
+          {
+            label: "Open Standalone Teamup",
+            href: COMMUNITY_LINKS.teamupCalendarPublic,
+            external: true,
+          },
+          {
+            label: "Join Discord",
+            href: COMMUNITY_LINKS.discord,
+            variant: "secondary",
+            external: true,
+          },
+        ]}
+      />
+
+      <TouchpointsTable />
+
+      <section className="bg-transparent py-16 sm:py-20">
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="gl-display-md text-[#001E64]">Live Weekly Schedule</h2>
+              <p className="mt-2 text-base text-[#3E4C63]">
+                Interactive Teamup calendar showing upcoming sessions and room links.
+              </p>
             </div>
+            <a
+              href={COMMUNITY_LINKS.teamupCalendarPublic}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gl-btn-step inline-flex items-center gap-1.5 rounded-full border border-[#001E64]/20 bg-white px-4 py-2 text-xs font-medium text-[#001E64] hover:border-[#001E64]"
+            >
+              <span>Open in New Tab</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="mt-8 overflow-hidden border border-[#001E64]/14 bg-white">
+            <iframe
+              src={COMMUNITY_LINKS.teamupCalendarIframe}
+              title="Gimbalabs Community Calendar"
+              className="h-[72vh] min-h-[540px] w-full border-0"
+            />
           </div>
         </div>
-        
-      </main>
-
-      
-    </>
+      </section>
+    </SiteLayout>
   );
 }
