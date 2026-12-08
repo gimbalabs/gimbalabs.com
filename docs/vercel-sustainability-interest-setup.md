@@ -8,7 +8,7 @@ The connection is: **Enough form → Vercel server → Google Apps Script → yo
 
 Sign in to [Vercel](https://vercel.com/dashboard), open the project serving **gimbalabs.com**, and go to **Settings → Environment Variables**.
 
-Add these variables to this project. Keep your existing variables, such as `DATABASE_URL`, as they are.
+Add the two interest form variables below to this project.
 
 ## 2. Add the bridge URL
 
