@@ -1,29 +1,36 @@
-# Create T3 App
+# Gimbalabs website
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+This repository contains the source for [gimbalabs.com](https://www.gimbalabs.com), including the Gimbalabs blog, community calendar, Piece of Pie Yearbook, and Sustainability Hackathon pages. The site uses Next.js (Pages Router), React, TypeScript, and Tailwind CSS.
 
-## What's next? How do I make an app with this?
+## Local development
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+Install Node.js 22 or later and npm. If you use nvm, run `nvm use` to select the version in `.nvmrc`.
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+```sh
+npm ci
+npm run dev
+```
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+Open [http://localhost:3000](http://localhost:3000). The site can run and build without a local environment file. The build downloads the Geist font through `next/font`.
 
-## Learn More
+To set up interest form submissions, copy `.env.example` to `.env.local` and set `SUSTAINABILITY_INTEREST_BRIDGE_URL` and `SUSTAINABILITY_INTEREST_BRIDGE_SECRET` for your test bridge. Keep these values on the server and out of version control. See the [interest form setup](docs/sustainability-hackathon-interest.md) for the bridge and the [Vercel guide](docs/vercel-sustainability-interest-setup.md) for deployment configuration.
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## Checks and production preview
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Run ESLint and TypeScript checks. |
+| `npm run build` | Create a production build. |
+| `npm run start` | Serve the production build locally. |
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+## Project layout
 
-## How do I deploy this?
+- `src/pages/` contains page routes and the interest form endpoint under `api/`.
+- `src/components/` contains shared UI and feature components.
+- `src/data/` contains site content used by the blog, yearbook, and hackathon pages.
+- `public/` contains static assets.
+- `docs/` contains interest form setup and operational guides.
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+## License
+
+This project is distributed under the [MIT License](LICENSE).

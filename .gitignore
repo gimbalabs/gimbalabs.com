@@ -8,10 +8,9 @@
 # testing
 /coverage
 
-# database
-/prisma/db.sqlite
-/prisma/db.sqlite-journal
-db.sqlite
+# local data files and journals
+*.sqlite
+*.sqlite-*
 
 # next.js
 /.next/
