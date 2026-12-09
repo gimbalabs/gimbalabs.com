@@ -1,26 +1,47 @@
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import {
   hackathonSections,
   type ContentBlock,
   type HackathonSection,
 } from "~/data/sustainability-hackathon";
 import { sustainabilityHackathonLinks } from "~/lib/sustainability-hackathon";
+import { useStudioHover } from "~/components/sustainability-hackathon/useStudioHover";
 import styles from "~/styles/sustainabilityhackathon.module.css";
 
-// The same room follows the reading flow; these are visual states, not outcomes.
-const chapterScenes: Record<string, number> = {
-  "minimum-viable-sustainability": 1,
-  "how-it-works": 2,
-  timeline: 2,
-  "build-in-public": 1,
-  "monthly-example": 2,
-  rules: 1,
-  rewards: 2,
-  sponsors: 2,
-  registration: 2,
-};
+const studioScenes = [
+  {
+    name: "First spark",
+    mobilePosition: "85%",
+    image:
+      "/images/sustainability-hackathon/studio-first-spark-mixed-media.webp",
+    description:
+      "A maker paints his first cobalt-and-orange print at the studio workbench.",
+  },
+  {
+    name: "Gathering dust",
+    mobilePosition: "100%",
+    image:
+      "/images/sustainability-hackathon/studio-gathering-dust-mixed-media.webp",
+    description:
+      "He rests his head on the workbench while his forgotten print gathers dust and cobwebs in the corner.",
+  },
+  {
+    name: "Making a living",
+    mobilePosition: "85%",
+    image:
+      "/images/sustainability-hackathon/studio-making-a-living-mixed-media.webp",
+    description:
+      "The same maker stands upright and works with purpose in a sunlit studio, preparing his print for customers.",
+  },
+];
 
 function richText(text: string): ReactNode {
   return text.split(/(\*\*.*?\*\*|\[blog link\])/g).map((part, index) => {
@@ -157,7 +178,12 @@ function Chapter({
       aria-labelledby={`${id}-heading`}
       className={`${styles.chapter} ${styles[tone]} ${className}`}
     >
-      <div className={styles.chapterInner}>
+      <div
+        className={styles.chapterInner}
+        data-reading-surface
+        data-hover-surface
+      >
+        <span className={styles.surfaceTint} aria-hidden="true" />
         <h2 className={styles.sectionLabel} id={`${id}-heading`}>
           {item.title}
         </h2>
@@ -174,51 +200,14 @@ function Chapter({
 export default function SustainabilityHackathon() {
   const [scene, setScene] = useState(0);
   const [current, setCurrent] = useState("home");
-  const [reducedMotion, setReducedMotion] = useState(true);
-  const introductionPlayed = useRef(false);
+  const [interactive, setInteractive] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const activeScene = studioScenes[scene] ?? studioScenes[0]!;
+  useStudioHover(rootRef);
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(preference.matches);
-    updatePreference();
-    preference.addEventListener("change", updatePreference);
-    return () => preference.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setScene(0);
-      return;
-    }
-    if (current !== "home") {
-      setScene(chapterScenes[current] ?? 0);
-      return;
-    }
-    setScene(0);
-    if (introductionPlayed.current || document.hidden) return;
-
-    // One short introduction, ending within five seconds. Never a repeating loop.
-    const timers = [
-      window.setTimeout(() => setScene(1), 1400),
-      window.setTimeout(() => {
-        setScene(2);
-        introductionPlayed.current = true;
-      }, 3000),
-    ];
-    const stop = () => timers.forEach((timer) => window.clearTimeout(timer));
-    const onVisibilityChange = () => {
-      if (document.hidden) stop();
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
-  }, [current, reducedMotion]);
-
-  useEffect(() => {
+    setInteractive(true);
     const root = rootRef.current;
     if (!root) return;
     const chapters = Array.from(
@@ -254,11 +243,44 @@ export default function SustainabilityHackathon() {
     };
     const onClick = (event: MouseEvent) => {
       const target = event.target;
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element) || !root.contains(target)) return;
+      const menuWasOpen = menuRef.current?.open;
       if (target.closest('a[href^="#"]')) {
         closeMenu();
       } else if (menuRef.current && !menuRef.current.contains(target))
         closeMenu();
+
+      if (
+        menuWasOpen ||
+        event.button !== 0 ||
+        event.detail === 0 ||
+        target.closest(
+          "header, footer, a, button, summary, input, textarea, select, [data-reading-surface]",
+        ) ||
+        window.getSelection()?.isCollapsed === false
+      )
+        return;
+
+      // Include the visible paper around the content in the protected area.
+      // Its pseudo-element extends beyond the content box at each breakpoint.
+      const insidePaper = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-hover-surface]"),
+      ).some((surface) => {
+        const bounds = surface.getBoundingClientRect();
+        const paper = getComputedStyle(surface, "::before");
+        const top = bounds.top + (parseFloat(paper.top) || 0);
+        const left = bounds.left + (parseFloat(paper.left) || 0);
+        const bottom = bounds.bottom - (parseFloat(paper.bottom) || 0);
+        const right = bounds.right - (parseFloat(paper.right) || 0);
+        return (
+          event.clientX >= left &&
+          event.clientX <= right &&
+          event.clientY >= top &&
+          event.clientY <= bottom
+        );
+      });
+      if (!insidePaper)
+        setScene((previous) => (previous + 1) % studioScenes.length);
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onClick);
@@ -311,7 +333,7 @@ export default function SustainabilityHackathon() {
         />
         <meta
           property="og:image"
-          content="https://gimbalabs.com/images/sustainability-hackathon/after-you-leave.webp"
+          content={`https://gimbalabs.com${studioScenes[0]!.image}`}
         />
         <meta name="twitter:title" content="Sustainability Hackathon" />
         <meta
@@ -320,38 +342,35 @@ export default function SustainabilityHackathon() {
         />
         <meta
           name="twitter:image"
-          content="https://gimbalabs.com/images/sustainability-hackathon/after-you-leave.webp"
+          content={`https://gimbalabs.com${studioScenes[0]!.image}`}
         />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/sustainability-hackathon/after-you-leave.webp"
-        />
+        <link rel="preload" as="image" href={studioScenes[0]!.image} />
       </Head>
-      <div ref={rootRef} className={styles.page}>
+      <div
+        ref={rootRef}
+        className={styles.page}
+        style={
+          { "--studio-image": `url("${activeScene.image}")` } as CSSProperties
+        }
+      >
         <div
           className={styles.environment}
           data-scene={scene}
           aria-hidden="true"
         >
-          <div className={styles.sceneImage} />
-          <div className={styles.fragments}>
-            {[0, 1, 2, 3, 4].map((index) => (
-              <div
-                key={index}
-                className={styles.fragment}
-                style={{
-                  clipPath: `polygon(${index * 20}% 0, ${(index + 1) * 20}% 0, ${(index + 1) * 20}% 100%, ${index * 20}% 100%)`,
-                }}
-              />
-            ))}
-          </div>
-          <div className={styles.lightBeam} />
-          <div className={styles.traces}>
-            <span>preparation</span>
-            <span>rent</span>
-            <span>the hours between</span>
-          </div>
+          {studioScenes.map((item, index) => (
+            <div
+              key={item.name}
+              className={styles.sceneImage}
+              data-active={scene === index}
+              style={
+                {
+                  backgroundImage: `url("${item.image}")`,
+                  "--mobile-studio-position": item.mobilePosition,
+                } as CSSProperties
+              }
+            />
+          ))}
           <div className={styles.grain} />
         </div>
         <a className={styles.skipLink} href="#overview">
@@ -428,7 +447,7 @@ export default function SustainabilityHackathon() {
             aria-labelledby="hackathon-headline"
             className={styles.hero}
           >
-            <div className={styles.heroContent}>
+            <div className={styles.heroContent} data-reading-surface>
               <h1 id="hackathon-headline">
                 What if your project can <em>pay for itself?</em>
               </h1>
@@ -453,6 +472,22 @@ export default function SustainabilityHackathon() {
                 </a>
               </div>
             </div>
+            {interactive && (
+              <button
+                className={styles.sceneCue}
+                type="button"
+                onClick={() =>
+                  setScene((previous) => (previous + 1) % studioScenes.length)
+                }
+                aria-label={`Change studio scene. ${activeScene.name}. ${activeScene.description}`}
+              >
+                <span className={styles.sceneCueName}>{activeScene.name}</span>
+                <span>Click or tap the background to explore</span>
+              </button>
+            )}
+            <span className={styles.srOnly} role="status">
+              {activeScene.name}. {activeScene.description}
+            </span>
           </section>
 
           <Chapter id="overview" tone="dark" className={styles.overview} />
