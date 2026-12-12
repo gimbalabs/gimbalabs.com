@@ -1,6 +1,6 @@
 // Program copy from the handoff; headings include the latest editorial revisions.
 export type ContentBlock =
-  | { type: "heading"; level: number; text: string }
+  | { type: "heading"; id?: string; level: number; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] };
 
@@ -77,7 +77,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "**Your activity. Your goals. Your experiments.**",
+        text: "**Your activity, goals, and experiments.**",
       },
     ],
   },
@@ -222,7 +222,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Connect with other participants through biweekly meetings and our shared Slack community. Exchange experiences, questions, and ideas.",
+        text: "Meet every two weeks. Everyone must join Discord for quick conversations and [r/SustainabilityHacking] for in-depth discussions you can revisit.",
       },
       {
         type: "heading",
@@ -249,7 +249,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Meet your agreed financial sustainability target for two consecutive months and submit evidence for verification.",
+        text: "Meet your agreed financial sustainability target for two consecutive months, then submit your final summary report, evidence, and final blog post for review.",
       },
       {
         type: "paragraph",
@@ -268,10 +268,6 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "January — June",
-      },
-      {
-        type: "paragraph",
         text: "There is no single path to sustainability. Each participant follows their own journey, supported by a shared rhythm of experimentation, documentation, and learning.",
       },
       {
@@ -285,13 +281,13 @@ export const hackathonSections: HackathonSection[] = [
           "Registration",
           "Intake interview",
           "Sustainability goal-setting",
-          "Cohort onboarding",
+          "Join Discord and r/SustainabilityHacking",
         ],
       },
       {
         type: "heading",
         level: 3,
-        text: "January — June",
+        text: "Throughout the hackathon",
       },
       {
         type: "list",
@@ -299,9 +295,9 @@ export const hackathonSections: HackathonSection[] = [
           "Ongoing experiments",
           "Biweekly cohort meetings",
           "Monthly blog posts",
-          "Monthly social media updates",
-          "Ongoing discussions and feedback through Slack",
-          "Sustainability verification as participants reach their goals",
+          "Monthly social media updates (tag @gimbalabs on X)",
+          "Ongoing discussions on Discord and Reddit",
+          "After two consecutive months at your target, submit your final report, evidence, and final blog post for review",
         ],
       },
       {
@@ -312,7 +308,6 @@ export const hackathonSections: HackathonSection[] = [
       {
         type: "list",
         items: [
-          "Final blog post or report",
           "Reflection on experiments and outcomes",
           "Collective learning and discussion",
         ],
@@ -342,7 +337,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Throughout the hackathon, participants document their journeys through monthly blog posts and corresponding social media updates.",
+        text: "Every month, all participants share a blog post and a corresponding social media update. Tag @gimbalabs when posting on X.",
       },
       {
         type: "heading",
@@ -362,7 +357,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "There is no prescribed writing style.",
+        text: "Write in your own style. You can end your post with a credit like the one in the example below.",
       },
       {
         type: "paragraph",
@@ -474,9 +469,13 @@ export const hackathonSections: HackathonSection[] = [
         text: "We haven't reached our sustainability goal yet, but we have a clearer idea of what to try next.",
       },
       {
+        type: "paragraph",
+        text: "Submitted for the Sustainability Hackathon 2027 by Gimbalabs.",
+      },
+      {
         type: "heading",
         level: 2,
-        text: "Corresponding social media post",
+        text: "Corresponding post on X",
       },
       {
         type: "paragraph",
@@ -496,7 +495,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "#SustainabilityHackathon",
+        text: "@gimbalabs #SustainabilityHackathon",
       },
     ],
   },
@@ -516,11 +515,11 @@ export const hackathonSections: HackathonSection[] = [
       {
         type: "heading",
         level: 2,
-        text: "02. Complete the intake process.",
+        text: "02. Complete intake and join both communities.",
       },
       {
         type: "paragraph",
-        text: "Every participating project must complete the intake process and establish an agreed financial sustainability target with the hackathon administrators.",
+        text: "Every participating project must complete the intake process and establish an agreed financial sustainability target with the hackathon administrators. Every participant must join both Discord and [r/SustainabilityHacking]. See the [community FAQ] for the invite.",
       },
       {
         type: "heading",
@@ -547,11 +546,11 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Participants may change their approach throughout the hackathon.",
+        text: "You can change pricing, adjust subscriptions, or switch from wildlife to wedding photography without a new intake interview.",
       },
       {
         type: "paragraph",
-        text: "A substantial change in business direction requires a new intake interview.",
+        text: "A pivot means changing your core business, such as moving from photography to selling software. A pivot requires a new intake interview. You must meet the new target for two consecutive months after that interview.",
       },
       {
         type: "heading",
@@ -568,7 +567,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Slack is available throughout the program for ongoing communication and collaboration.",
+        text: "All participants must join Discord for quick messages and Reddit for longer discussions, decisions, and feedback the cohort can refer back to.",
       },
       {
         type: "heading",
@@ -577,7 +576,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Publish a monthly blog post and a corresponding social media update throughout the hackathon.",
+        text: "Every participant must publish a monthly blog post and a corresponding social media update throughout the hackathon, even if they haven’t reached their goal. Posts on X must tag @gimbalabs.",
       },
       {
         type: "paragraph",
@@ -594,16 +593,16 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Supporting evidence must be submitted privately to the hackathon administrators for verification.",
+        text: "Submit your supporting evidence privately to the hackathon administrators with your final report.",
       },
       {
         type: "heading",
         level: 2,
-        text: "09. Submit a final report.",
+        text: "09. Submit a final report if you reach your goal.",
       },
       {
         type: "paragraph",
-        text: "Every participant must submit a final blog post or report documenting their journey, experiments, lessons, and outcomes, regardless of whether they achieved their sustainability goal.",
+        text: "Only teams that meet their agreed sustainability target for two consecutive months must submit a final summary report. Include your full set of supporting evidence and your final blog post. We’ll share the report format later in the hackathon.",
       },
       {
         type: "heading",
@@ -612,7 +611,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "The hackathon administrators review submitted evidence and determine whether the applicable program requirements have been satisfied.",
+        text: "The hackathon administrators review the summary report, evidence, and final blog post against the program requirements and approve or decline the submission.",
       },
       {
         type: "paragraph",
@@ -651,7 +650,7 @@ export const hackathonSections: HackathonSection[] = [
         items: [
           "Meet your agreed sustainability target for two consecutive months.",
           "Fulfill the applicable participation and documentation requirements.",
-          "Submit supporting evidence for verification.",
+          "Submit your final summary report, all supporting evidence, and your final blog post for verification.",
         ],
       },
       {
@@ -660,7 +659,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "The hackathon administrators review the evidence and determine whether the requirements have been satisfied.",
+        text: "The hackathon administrators review the complete submission and determine whether the requirements have been satisfied.",
       },
       {
         type: "paragraph",
@@ -780,7 +779,17 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Yes. Experimentation and adaptation are encouraged. A substantial change in direction requires a new intake interview.",
+        text: "Yes. Changing subscription plans or moving from wildlife to wedding photography is fine. A pivot means changing the core business, such as leaving photography to sell software. You’ll need a new intake interview and must meet your new target for two consecutive months. Previous months don’t count toward the new target.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        id: "community-faq",
+        text: "Where do I join the hackathon communities?",
+      },
+      {
+        type: "paragraph",
+        text: "Every participant must join both [Discord] for quick conversations and [r/SustainabilityHacking] for questions, decisions, and discussions worth revisiting.",
       },
       {
         type: "heading",
@@ -824,7 +833,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "You are still expected to document your journey and submit a final report. Your experiences and lessons remain valuable to the wider community.",
+        text: "Keep publishing your monthly blog posts and social media updates. If you don’t meet your target for two consecutive months, you don’t need to submit a final report or verification evidence.",
       },
       {
         type: "heading",
@@ -833,7 +842,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Meet your agreed sustainability target for two consecutive months, fulfill the applicable program requirements, and submit evidence for verification.",
+        text: "Meet your agreed sustainability target for two consecutive months, fulfill the participation requirements, and submit your final summary report, supporting evidence, and final blog post for administrator review.",
       },
       {
         type: "heading",
@@ -842,7 +851,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Evidence may include receipts, transaction records, customer acquisition information, product or service details, and documentation of how you achieved your sustainability target.",
+        text: "Only teams that meet their target for two consecutive months need to submit verification evidence. Send administrators a final summary report, your final blog post, and all supporting evidence. Share financial records privately. Evidence may include receipts, transaction records, customer acquisition information, product or service details, and documentation of how you achieved your sustainability target.",
       },
       {
         type: "paragraph",
@@ -882,7 +891,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "The official GitHub repository serves as the source of truth for the hackathon's rules and program documentation.",
+        text: "The [official GitHub repository] serves as the source of truth for the hackathon's rules and program documentation.",
       },
     ],
   },
@@ -924,7 +933,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Following approval, join our Slack community and begin your journey alongside other participants.",
+        text: "Once approved, every participant must join Discord and [r/SustainabilityHacking]. Find the invite in the [community FAQ].",
       },
       {
         type: "paragraph",
