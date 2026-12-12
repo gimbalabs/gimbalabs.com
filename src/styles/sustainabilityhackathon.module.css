@@ -314,8 +314,7 @@
   flex-wrap: wrap;
   font-size: 1rem;
 }
-.button,
-.sceneCue {
+.button {
   display: inline-flex;
   align-items: center;
   background: var(--ink);
@@ -324,21 +323,19 @@
   font-size: 1rem;
   text-decoration: none;
 }
-.button:hover,
-.sceneCue:hover {
+.button:hover {
   background: var(--rust);
 }
-.sceneCue {
+.sceneControl {
   position: absolute;
-  right: 4%;
-  bottom: 2rem;
-  gap: 1rem;
-  font-size: 0.875rem;
-  padding: 0.65rem 1rem;
+  inset: 0 0 0 55%;
+  background: transparent;
+  border: 0;
 }
-.sceneCueName {
-  font: bold 0.9rem monospace;
-  color: #ffb27c;
+.page .sceneControl:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--paper);
+  box-shadow: inset 0 0 0 8px var(--ink);
 }
 .srOnly {
   position: absolute;
@@ -409,6 +406,12 @@
 .overview .chapterInner,
 .eligibility .chapterInner {
   width: 45%;
+}
+.overview .prose p:last-child {
+  font:
+    italic clamp(1.7rem, 2.5vw, 3rem) / 1.1 "Times New Roman",
+    serif;
+  color: var(--rust);
 }
 .overview .prose p {
   max-width: 35ch;
@@ -516,8 +519,7 @@
 .exampleLayout,
 .referenceLayout,
 .registrationLayout,
-.sponsors .prose,
-.rewards .prose {
+.sponsors .prose {
   display: grid;
   grid-template-columns: minmax(0, 40fr) minmax(0, 52fr);
   gap: 0 8%;
@@ -527,7 +529,8 @@
   grid-template-columns: minmax(0, 54fr) minmax(0, 38fr);
   margin-top: 2.5rem;
 }
-.blogExample .displayHeading {
+.exampleIntro .displayHeading {
+  display: block;
   font-size: clamp(3rem, 5.3vw, 6rem);
 }
 .blogExample p:last-child {
@@ -539,14 +542,35 @@
   position: sticky;
   top: 5rem;
 }
-.socialExample::before {
+.exampleDetails summary {
+  display: grid;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 38fr);
+  gap: 8%;
+  align-items: center;
+  list-style: none;
+}
+.exampleAction {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-weight: 700;
+  color: var(--rust);
+  margin-top: 1.5rem;
+}
+.exampleDetails summary:hover .exampleAction {
+  text-decoration: underline;
+}
+.exampleDetails:not([open]) .exampleAction span:last-child,
+.exampleDetails[open] .exampleAction span:nth-child(2) {
+  display: none;
+}
+.exampleDetails summary::after {
   content: "";
   display: block;
   background: url("/images/sustainability-hackathon/ink-camera.webp")
     center/cover;
   aspect-ratio: 1.5;
   mix-blend-mode: multiply;
-  margin-bottom: 2rem;
 }
 .socialMark {
   float: left;
@@ -581,18 +605,34 @@
 .sponsors .displayHeading {
   font-size: clamp(3rem, 5.6vw, 6.25rem);
 }
-.rewards .displayHeading,
 .sponsors .displayHeading {
   grid-column: 1;
   grid-row: 1 / span 9;
 }
-.rewards .prose > :not(h3),
 .sponsors .prose > :not(h3) {
   grid-column: 2;
 }
+.rewards {
+  padding-bottom: 0;
+}
+.rewards::after {
+  content: "";
+  display: block;
+  margin: 3rem calc(-1 * var(--margin)) 0;
+  height: clamp(14rem, 33vw, 46rem);
+  background:
+    linear-gradient(var(--dark), transparent 15% 85%, var(--paper)),
+    url("/images/sustainability-hackathon/ink-pattern.webp") center/cover;
+}
+.rewards .displayHeading {
+  font-size: clamp(2.5rem, 4vw, 5rem);
+}
+.rewards li + li {
+  margin-top: 0.6em;
+}
 .rewards strong {
   font:
-    italic clamp(3.5rem, 6vw, 7rem) / 1 "Times New Roman",
+    italic clamp(3.5rem, 7.6vw, 8rem) / 1 "Times New Roman",
     serif;
   color: var(--accent);
   letter-spacing: -0.06em;
@@ -609,22 +649,25 @@
 .unavailable p {
   font-size: 1rem;
 }
-.faqList summary {
+:is(.rulesList, .faqList) summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   list-style: none;
 }
-.faqList summary::-webkit-details-marker {
+:is(.rulesList, .faqList, .exampleDetails) summary::-webkit-details-marker {
   display: none;
 }
-.faqList h3 {
+:is(.rulesList, .faqList) h3 {
   margin: 0;
   font-size: clamp(1.5rem, 2.1vw, 2.25rem);
 }
-.faqList details > div {
+:is(.rulesList, .faqList) details > div {
   padding-top: 1.2rem;
+}
+.rulesList summary:hover h3 {
+  text-decoration: underline;
 }
 .faqList summary:hover,
 .faqList details[open] h3 {
@@ -816,11 +859,10 @@ details[open] .disclosureIcon::after {
     background: var(--studio-image) 70% center/cover;
     mask-image: linear-gradient(transparent, #000 14% 92%, transparent);
   }
-  .sceneCue {
-    bottom: 1.4rem;
-    right: var(--margin);
-    font-size: 0.75rem;
-    gap: 0.6rem;
+  .sceneControl {
+    inset: auto 0 0;
+    height: 83vw;
+    width: 100%;
   }
   .overview::after {
     background-image: url("/images/sustainability-hackathon/ink-gather.webp");
@@ -854,18 +896,19 @@ details[open] .disclosureIcon::after {
   .referenceTitle,
   .registration .displayHeading,
   .sponsors .displayHeading,
-  .blogExample .displayHeading {
+  .exampleIntro .displayHeading {
+    display: block;
     font-size: clamp(2.9rem, 11.8vw, 5rem);
     margin-bottom: 1.35rem !important;
   }
   .sectionLabel {
     font-size: clamp(1.2rem, 4.7vw, 1.55rem);
   }
+  .exampleDetails summary,
   .exampleLayout,
   .referenceLayout,
   .registrationLayout,
   .sponsors .prose,
-  .rewards .prose,
   .timelineGroups,
   .processList {
     display: block;
@@ -876,6 +919,10 @@ details[open] .disclosureIcon::after {
   .rulesList,
   .registrationSteps {
     margin-top: 2rem !important;
+  }
+  .exampleDetails summary::after,
+  .rewards .referenceLayout > div + div {
+    margin-top: 2rem;
   }
   .socialExample,
   .referenceAside {
