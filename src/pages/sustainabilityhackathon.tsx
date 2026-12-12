@@ -285,6 +285,7 @@ export default function SustainabilityHackathon() {
   const timeline = grouped(section("timeline").blocks, 3);
   const example = grouped(section("monthly-example").blocks, 2);
   const rules = grouped(section("rules").blocks, 2);
+  const rewards = grouped(section("rewards").blocks, 3);
   const faqs = grouped(section("faq").blocks, 3);
   const registration = grouped(section("registration").blocks, 3);
   const ruleAction =
@@ -439,16 +440,13 @@ export default function SustainabilityHackathon() {
             </div>
             {interactive && (
               <button
-                className={styles.sceneCue}
+                className={styles.sceneControl}
                 type="button"
                 onClick={() =>
                   setScene((previous) => (previous + 1) % studioScenes.length)
                 }
                 aria-label={`Change studio scene. ${activeScene.name}. ${activeScene.description}`}
-              >
-                <span className={styles.sceneCueName}>{activeScene.name}</span>
-                <span>Click or tap the background to explore</span>
-              </button>
+              />
             )}
             <span className={styles.srOnly} role="status">
               {activeScene.name}. {activeScene.description}
@@ -516,30 +514,50 @@ export default function SustainabilityHackathon() {
           />
 
           <Chapter id="monthly-example" className={styles.example}>
-            <div className={styles.exampleLabel}>
-              <Blocks blocks={example.lead} />
-            </div>
-            <div className={styles.exampleLayout}>
-              <article
-                className={styles.blogExample}
-                aria-labelledby="example-blog-title"
-              >
-                <h3 className={styles.displayHeading} id="example-blog-title">
-                  {example.groups[0]?.title}
-                </h3>
-                <Blocks blocks={example.groups[0]?.blocks ?? []} />
-              </article>
-              <aside
-                className={styles.socialExample}
-                aria-labelledby="example-social-title"
-              >
-                <span className={styles.socialMark} aria-hidden="true">
-                  “
+            <details className={styles.exampleDetails}>
+              <summary>
+                <span className={styles.exampleIntro}>
+                  <span
+                    className={styles.displayHeading}
+                    id="example-blog-title"
+                  >
+                    {example.groups[0]?.title}
+                  </span>
+                  {example.lead.map(
+                    (block) =>
+                      block.type === "paragraph" && (
+                        <span key={block.text}>{block.text}</span>
+                      ),
+                  )}
+                  <span className={styles.exampleAction}>
+                    <span
+                      className={styles.disclosureIcon}
+                      aria-hidden="true"
+                    />
+                    <span>Read the blog and X post</span>
+                    <span>Close the example</span>
+                  </span>
                 </span>
-                <h3 id="example-social-title">{example.groups[1]?.title}</h3>
-                <Blocks blocks={example.groups[1]?.blocks ?? []} />
-              </aside>
-            </div>
+              </summary>
+              <div className={styles.exampleLayout}>
+                <article
+                  className={styles.blogExample}
+                  aria-labelledby="example-blog-title"
+                >
+                  <Blocks blocks={example.groups[0]?.blocks ?? []} />
+                </article>
+                <aside
+                  className={styles.socialExample}
+                  aria-labelledby="example-social-title"
+                >
+                  <span className={styles.socialMark} aria-hidden="true">
+                    “
+                  </span>
+                  <h3 id="example-social-title">{example.groups[1]?.title}</h3>
+                  <Blocks blocks={example.groups[1]?.blocks ?? []} />
+                </aside>
+              </div>
+            </details>
           </Chapter>
 
           <Chapter id="rules" className={styles.rules}>
@@ -553,23 +571,47 @@ export default function SustainabilityHackathon() {
               <ol className={styles.rulesList}>
                 {rules.groups.map((group) => (
                   <li key={group.title}>
-                    <h3>{group.title}</h3>
-                    <Blocks
-                      blocks={group.blocks.filter(
-                        (block) =>
-                          !(
-                            block.type === "paragraph" &&
-                            block.text.includes("Read the official")
-                          ),
-                      )}
-                    />
+                    <details>
+                      <summary>
+                        <h3>{group.title}</h3>
+                        <span
+                          className={styles.disclosureIcon}
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div>
+                        <Blocks
+                          blocks={group.blocks.filter(
+                            (block) =>
+                              !(
+                                block.type === "paragraph" &&
+                                block.text.includes("Read the official")
+                              ),
+                          )}
+                        />
+                      </div>
+                    </details>
                   </li>
                 ))}
               </ol>
             </div>
           </Chapter>
 
-          <Chapter id="rewards" tone="dark" className={styles.rewards} />
+          <Chapter id="rewards" tone="dark" className={styles.rewards}>
+            <div className={styles.referenceLayout}>
+              <div>
+                <Blocks blocks={rewards.lead} />
+              </div>
+              <div>
+                {rewards.groups.map((group) => (
+                  <div key={group.title}>
+                    <h4>{group.title}</h4>
+                    <Blocks blocks={group.blocks} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Chapter>
 
           <Chapter id="sponsors" tone="paper" className={styles.sponsors} />
 

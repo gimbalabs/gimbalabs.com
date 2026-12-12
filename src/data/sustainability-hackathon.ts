@@ -57,27 +57,23 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Many worthwhile businesses, projects, and activities rely on personal savings, irregular income, voluntary work, or temporary funding to keep going.",
+        text: "Savings, irregular income, volunteer work, or temporary funding can keep a project going for a while.",
       },
       {
         type: "paragraph",
-        text: "What would it take for them to continue?",
+        text: "What would it take to keep yours going?",
       },
       {
         type: "paragraph",
-        text: "The Sustainability Hackathon is a six-month initiative dedicated to exploring that question through real-world experimentation.",
+        text: "Over six months, set a financial goal, test ways to reach it, and share what you learn.",
       },
       {
         type: "paragraph",
-        text: "Participants define their own financial sustainability goals, experiment with ways to achieve them, and document what they learn along the way.",
+        text: "You decide which business model, methods, and tools to use.",
       },
       {
         type: "paragraph",
-        text: "There is no prescribed business model, methodology, or set of tools.",
-      },
-      {
-        type: "paragraph",
-        text: "**Your activity, goals, and experiments.**",
+        text: "**Choose your own activity, goals, and experiments.**",
       },
     ],
   },
@@ -92,11 +88,11 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Sustainability means different things to different people.",
+        text: "What would it cost to keep doing this work?",
       },
       {
         type: "paragraph",
-        text: "For one person, it might mean covering the cost of running a product. For another, it might mean paying for equipment, supporting a team, or earning enough to dedicate more time to their work.",
+        text: "You might need to cover running costs, buy equipment, support a team, or earn enough to spend more time on the project.",
       },
       {
         type: "paragraph",
@@ -109,11 +105,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "What does your activity need to continue?",
-      },
-      {
-        type: "paragraph",
-        text: "Consider your operating expenses, resources, time, and personal income requirements.",
+        text: "Count operating expenses, resources, your time, and the income you need.",
       },
       {
         type: "heading",
@@ -122,11 +114,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "What repeatable sources of income or financial support could meet those needs?",
-      },
-      {
-        type: "paragraph",
-        text: "Customers, subscriptions, services, sales, supporters, or something entirely different.",
+        text: "What could provide steady income or support? Consider customers, subscriptions, services, sales, or contributions from supporters.",
       },
       {
         type: "heading",
@@ -135,15 +123,11 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Establish a measurable financial sustainability target based on the needs of your activity, in consultation with the hackathon administrators.",
+        text: "Agree on a measurable financial target with the hackathon administrators based on what your activity needs.",
       },
       {
         type: "paragraph",
-        text: "The objective is not necessarily to maximize revenue or grow as quickly as possible.",
-      },
-      {
-        type: "paragraph",
-        text: "It is to find a financially viable way to continue doing what you do.",
+        text: "Aim for enough to keep going. Rapid growth and maximum revenue are optional.",
       },
     ],
   },
@@ -158,11 +142,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "You don't need to start something new.",
-      },
-      {
-        type: "paragraph",
-        text: "The hackathon is designed for people who have an existing activity and want to find a way to make it financially sustainable.",
+        text: "Join on your own or with a team to make an existing activity financially sustainable.",
       },
       {
         type: "list",
@@ -180,11 +160,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "You can participate individually or as a team.",
-      },
-      {
-        type: "paragraph",
-        text: "What matters is your willingness to experiment, learn, and work towards financial sustainability.",
+        text: "Come ready to experiment and learn.",
       },
     ],
   },
@@ -268,7 +244,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "There is no single path to sustainability. Each participant follows their own journey, supported by a shared rhythm of experimentation, documentation, and learning.",
+        text: "Choose your own experiments. Meet regularly with the cohort and share what you learn each month.",
       },
       {
         type: "heading",
@@ -329,11 +305,7 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Every experiment creates knowledge.",
-      },
-      {
-        type: "paragraph",
-        text: "An approach that works can inspire someone else. An approach that fails can help others avoid the same mistakes.",
+        text: "Your setbacks can help someone else as much as your successes.",
       },
       {
         type: "paragraph",
@@ -347,25 +319,23 @@ export const hackathonSections: HackathonSection[] = [
       {
         type: "list",
         items: [
-          "What experiments did you conduct?",
-          "What did you do this month?",
-          "What accomplishments did you achieve?",
-          "What challenges or setbacks did you encounter?",
+          "What did you try this month?",
+          "What worked, and where did you run into trouble?",
           "What did you learn?",
           "What are you going to do next?",
         ],
       },
       {
         type: "paragraph",
-        text: "Write in your own style. You can end your post with a credit like the one in the example below.",
+        text: "Write in your own style. The credit line in the example is optional.",
       },
       {
         type: "paragraph",
-        text: "Publish your blog post on any publicly accessible website where readers can access it without a paywall.",
+        text: "Publish your blog anywhere readers can access it without a paywall.",
       },
       {
         type: "paragraph",
-        text: "Your financial details do not need to be made public. Financial information required for intake and verification is shared privately with the hackathon administrators.",
+        text: "Share financial information for intake and verification privately with the administrators.",
       },
     ],
   },
@@ -375,7 +345,7 @@ export const hackathonSections: HackathonSection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The following is a fictional example of a participant's monthly update.",
+        text: "A fictional monthly update from an independent photography business.",
       },
       {
         type: "heading",
@@ -634,11 +604,11 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Participants who successfully demonstrate financial sustainability and satisfy the program requirements are eligible for a reward of:",
+        text: "**2,000 ADA**",
       },
       {
         type: "paragraph",
-        text: "**2,000 ADA**",
+        text: "Rewards are available after successful verification, while funds last. Participation does not guarantee a reward.",
       },
       {
         type: "heading",
@@ -655,23 +625,15 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Supporting evidence may include receipts, payment records, customer acquisition information, product or service details, and an account of how the activity reached its sustainability goal.",
+        text: "Evidence can include receipts, payment records, how you found customers, what you sold, and how you reached your goal.",
       },
       {
         type: "paragraph",
-        text: "The hackathon administrators review the complete submission and determine whether the requirements have been satisfied.",
+        text: "Administrators review your full submission against the program requirements.",
       },
       {
         type: "paragraph",
-        text: "Financial evidence is submitted privately.",
-      },
-      {
-        type: "paragraph",
-        text: "Rewards are issued following successful verification, while funds last.",
-      },
-      {
-        type: "paragraph",
-        text: "Participation does not guarantee a reward.",
+        text: "Submit financial evidence privately.",
       },
     ],
   },
@@ -686,23 +648,11 @@ export const hackathonSections: HackathonSection[] = [
       },
       {
         type: "paragraph",
-        text: "Independent businesses, creators, and projects need more than opportunities to get started.",
+        text: "Sponsorship gives independent businesses, creators, and project teams room to test ways to sustain their work.",
       },
       {
         type: "paragraph",
-        text: "They need opportunities to experiment, learn, adapt, and find ways to sustain themselves.",
-      },
-      {
-        type: "paragraph",
-        text: "The Sustainability Hackathon brings together people exploring these challenges across different activities and industries.",
-      },
-      {
-        type: "paragraph",
-        text: "By supporting the initiative, sponsors help create an environment for real-world experimentation, sustainable economic activity, and shared learning.",
-      },
-      {
-        type: "paragraph",
-        text: "The knowledge generated through the hackathon becomes a resource for others facing similar challenges.",
+        text: "Participants share what they learn so others facing similar challenges can build on it.",
       },
       {
         type: "paragraph",
