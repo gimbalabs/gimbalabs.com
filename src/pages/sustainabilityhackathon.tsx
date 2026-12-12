@@ -43,15 +43,32 @@ const studioScenes = [
   },
 ];
 
+const inlineLinks = new Map([
+  ["Discord", "https://discord.gg/vaet8WG6Q6"],
+  [
+    "r/SustainabilityHacking",
+    "https://www.reddit.com/r/SustainabilityHacking/",
+  ],
+  ["community FAQ", "#community-faq"],
+  ["official GitHub repository", sustainabilityHackathonLinks.repository],
+  ["blog link", "#monthly-example"],
+]);
+
 function richText(text: string): ReactNode {
-  return text.split(/(\*\*.*?\*\*|\[blog link\])/g).map((part, index) => {
+  return text.split(/(\*\*.*?\*\*|\[[^\]]+\])/g).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
     }
-    if (part === "[blog link]") {
+    const label = part.slice(1, -1);
+    const href = part.startsWith("[") && inlineLinks.get(label);
+    if (href) {
       return (
-        <a key={index} href="#monthly-example">
-          blog link
+        <a
+          key={index}
+          href={href}
+          rel={label === "Discord" ? "nofollow" : undefined}
+        >
+          {label}
         </a>
       );
     }
@@ -147,10 +164,10 @@ function section(id: string): HackathonSection {
 
 function grouped(blocks: ContentBlock[], level: number) {
   const lead: ContentBlock[] = [];
-  const groups: { title: string; blocks: ContentBlock[] }[] = [];
+  const groups: { id?: string; title: string; blocks: ContentBlock[] }[] = [];
   for (const block of blocks) {
     if (block.type === "heading" && block.level === level) {
-      groups.push({ title: block.text, blocks: [] });
+      groups.push({ id: block.id, title: block.text, blocks: [] });
     } else {
       const last = groups.at(-1);
       if (last) last.blocks.push(block);
@@ -611,7 +628,7 @@ export default function SustainabilityHackathon() {
               </div>
               <div className={styles.faqList}>
                 {faqs.groups.map((group) => (
-                  <details key={group.title}>
+                  <details key={group.title} id={group.id}>
                     <summary>
                       <h3>{group.title}</h3>
                       <span
@@ -679,7 +696,7 @@ export default function SustainabilityHackathon() {
             <a href="#rules">Rules</a>
             <a href="#sponsors">Sponsors</a>
             <a href="#faq">FAQ</a>
-            <a href="#source-of-truth">GitHub</a>
+            <a href={sustainabilityHackathonLinks.repository}>GitHub</a>
           </nav>
           <a className={styles.backToTop} href="#home">
             Back to opening

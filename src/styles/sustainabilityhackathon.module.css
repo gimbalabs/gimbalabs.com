@@ -294,9 +294,10 @@
 }
 .sectionLabel {
   font:
-    0.875rem/1.5 "Courier New",
+    700 clamp(1.25rem, 2.4vw, 2rem) / 1.2 "Courier New",
     monospace;
   letter-spacing: 0.025em;
+  text-wrap: balance;
 }
 .hero h1 {
   font:
@@ -388,6 +389,11 @@
 }
 .sectionLabel {
   margin-bottom: 1.75rem !important;
+}
+.chapter p a,
+.chapter li a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 .paper {
   color: var(--ink);
@@ -561,12 +567,6 @@
 .processList li:last-child p:last-child {
   color: var(--paper);
   margin-top: 1rem;
-}
-.timeline .chapterLead > p:first-of-type {
-  color: #7c462f;
-  font:
-    400 2rem/1.4 Georgia,
-    serif;
 }
 .timelineGroups {
   display: grid;
@@ -832,6 +832,7 @@
   box-shadow: none;
 }
 .faqList details {
+  scroll-margin-top: 6rem;
   border-top: 1px solid var(--rule);
 }
 .faqList details:last-child {

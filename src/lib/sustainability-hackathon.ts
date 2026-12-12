@@ -3,9 +3,9 @@
 export const sustainabilityHackathonLinks: {
   registration: string | null;
   sponsorship: string | null;
-  repository: string | null;
+  repository: string;
 } = {
   registration: null,
   sponsorship: null,
-  repository: null,
+  repository: "https://github.com/gimbalabs/sustainability-hackathon",
 };
