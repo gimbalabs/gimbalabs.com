@@ -13,35 +13,26 @@ import {
   type HackathonSection,
 } from "~/data/sustainability-hackathon";
 import { sustainabilityHackathonLinks } from "~/lib/sustainability-hackathon";
-import { useStudioHover } from "~/components/sustainability-hackathon/useStudioHover";
 import styles from "~/styles/sustainabilityhackathon.module.css";
 
 const studioScenes = [
   {
     name: "First spark",
-    mobilePosition: "85%",
-    image:
-      "/images/sustainability-hackathon/studio-first-spark-mixed-media.webp",
+    image: "/images/sustainability-hackathon/ink-opening.webp",
     description:
-      "A maker paints his first cobalt-and-orange print at the studio workbench.",
+      "Light shines through a print lifted above a shared worktable.",
   },
   {
     name: "Gathering dust",
-    mobilePosition: "100%",
-    image:
-      "/images/sustainability-hackathon/studio-gathering-dust-mixed-media.webp",
-    description:
-      "He rests his head on the workbench while his forgotten print gathers dust and cobwebs in the corner.",
+    image: "/images/sustainability-hackathon/ink-camera.webp",
+    description: "A camera rests on a pile of old contact sheets.",
   },
   {
     name: "Making a living",
-    mobilePosition: "85%",
-    image:
-      "/images/sustainability-hackathon/studio-making-a-living-mixed-media.webp",
-    description:
-      "The same maker stands upright and works with purpose in a sunlit studio, preparing his print for customers.",
+    image: "/images/sustainability-hackathon/ink-market.webp",
+    description: "People set up market stalls under orange awnings.",
   },
-];
+] as const;
 
 const inlineLinks = new Map([
   ["Discord", "https://discord.gg/vaet8WG6Q6"],
@@ -101,6 +92,15 @@ function Destination({
   );
 }
 
+function displayTitle(text: string) {
+  const words = text.split(
+    /\b(different|enough|sustain|continue|sustainable|already|process)\b/gi,
+  );
+  return words.map((word, index) =>
+    index % 2 ? <em key={index}>{word}</em> : word,
+  );
+}
+
 function Blocks({ blocks }: { blocks: ContentBlock[] }) {
   return (
     <>
@@ -142,7 +142,7 @@ function Blocks({ blocks }: { blocks: ContentBlock[] }) {
         if (block.type === "heading") {
           return block.level === 2 ? (
             <h3 key={index} className={styles.displayHeading}>
-              {richText(text)}
+              {displayTitle(text)}
             </h3>
           ) : (
             <h4 key={index} className={styles.subheading}>
@@ -184,7 +184,7 @@ function Chapter({
   children,
 }: {
   id: string;
-  tone?: "paper" | "dark" | "copper";
+  tone?: "paper" | "dark";
   className?: string;
   children?: ReactNode;
 }) {
@@ -195,12 +195,7 @@ function Chapter({
       aria-labelledby={`${id}-heading`}
       className={`${styles.chapter} ${styles[tone]} ${className}`}
     >
-      <div
-        className={styles.chapterInner}
-        data-reading-surface
-        data-hover-surface
-      >
-        <span className={styles.surfaceTint} aria-hidden="true" />
+      <div className={styles.chapterInner}>
         <h2 className={styles.sectionLabel} id={`${id}-heading`}>
           {item.title}
         </h2>
@@ -220,8 +215,7 @@ export default function SustainabilityHackathon() {
   const [interactive, setInteractive] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const activeScene = studioScenes[scene] ?? studioScenes[0]!;
-  useStudioHover(rootRef);
+  const activeScene = studioScenes[scene] ?? studioScenes[0];
 
   useEffect(() => {
     setInteractive(true);
@@ -261,43 +255,18 @@ export default function SustainabilityHackathon() {
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element) || !root.contains(target)) return;
-      const menuWasOpen = menuRef.current?.open;
       if (target.closest('a[href^="#"]')) {
         closeMenu();
       } else if (menuRef.current && !menuRef.current.contains(target))
         closeMenu();
 
       if (
-        menuWasOpen ||
-        event.button !== 0 ||
-        event.detail === 0 ||
-        target.closest(
-          "header, footer, a, button, summary, input, textarea, select, [data-reading-surface]",
-        ) ||
-        window.getSelection()?.isCollapsed === false
-      )
-        return;
-
-      // Include the visible paper around the content in the protected area.
-      // Its pseudo-element extends beyond the content box at each breakpoint.
-      const insidePaper = Array.from(
-        root.querySelectorAll<HTMLElement>("[data-hover-surface]"),
-      ).some((surface) => {
-        const bounds = surface.getBoundingClientRect();
-        const paper = getComputedStyle(surface, "::before");
-        const top = bounds.top + (parseFloat(paper.top) || 0);
-        const left = bounds.left + (parseFloat(paper.left) || 0);
-        const bottom = bounds.bottom - (parseFloat(paper.bottom) || 0);
-        const right = bounds.right - (parseFloat(paper.right) || 0);
-        return (
-          event.clientX >= left &&
-          event.clientX <= right &&
-          event.clientY >= top &&
-          event.clientY <= bottom
-        );
-      });
-      if (!insidePaper)
+        target.closest("section#home") &&
+        !target.closest("button, a, [data-reading-surface]") &&
+        window.getSelection()?.isCollapsed !== false
+      ) {
         setScene((previous) => (previous + 1) % studioScenes.length);
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onClick);
@@ -350,7 +319,7 @@ export default function SustainabilityHackathon() {
         />
         <meta
           property="og:image"
-          content={`https://gimbalabs.com${studioScenes[0]!.image}`}
+          content={`https://gimbalabs.com${studioScenes[0].image}`}
         />
         <meta name="twitter:title" content="Sustainability Hackathon" />
         <meta
@@ -359,37 +328,11 @@ export default function SustainabilityHackathon() {
         />
         <meta
           name="twitter:image"
-          content={`https://gimbalabs.com${studioScenes[0]!.image}`}
+          content={`https://gimbalabs.com${studioScenes[0].image}`}
         />
-        <link rel="preload" as="image" href={studioScenes[0]!.image} />
+        <link rel="preload" as="image" href={studioScenes[0].image} />
       </Head>
-      <div
-        ref={rootRef}
-        className={styles.page}
-        style={
-          { "--studio-image": `url("${activeScene.image}")` } as CSSProperties
-        }
-      >
-        <div
-          className={styles.environment}
-          data-scene={scene}
-          aria-hidden="true"
-        >
-          {studioScenes.map((item, index) => (
-            <div
-              key={item.name}
-              className={styles.sceneImage}
-              data-active={scene === index}
-              style={
-                {
-                  backgroundImage: `url("${item.image}")`,
-                  "--mobile-studio-position": item.mobilePosition,
-                } as CSSProperties
-              }
-            />
-          ))}
-          <div className={styles.grain} />
-        </div>
+      <div ref={rootRef} className={styles.page}>
         <a className={styles.skipLink} href="#overview">
           Skip to content
         </a>
@@ -463,6 +406,11 @@ export default function SustainabilityHackathon() {
             id="home"
             aria-labelledby="hackathon-headline"
             className={styles.hero}
+            style={
+              {
+                "--studio-image": `url("${activeScene.image}")`,
+              } as CSSProperties
+            }
           >
             <div className={styles.heroContent} data-reading-surface>
               <h1 id="hackathon-headline">
@@ -507,9 +455,13 @@ export default function SustainabilityHackathon() {
             </span>
           </section>
 
-          <Chapter id="overview" tone="dark" className={styles.overview} />
+          <Chapter id="overview" className={styles.overview} />
 
-          <Chapter id="minimum-viable-sustainability" className={styles.needs}>
+          <Chapter
+            id="minimum-viable-sustainability"
+            tone="dark"
+            className={styles.needs}
+          >
             <div className={styles.chapterLead}>
               <Blocks blocks={needs.lead} />
             </div>
@@ -525,7 +477,7 @@ export default function SustainabilityHackathon() {
 
           <Chapter
             id="who-is-it-for"
-            tone="copper"
+            tone="paper"
             className={styles.eligibility}
           />
 
@@ -619,7 +571,7 @@ export default function SustainabilityHackathon() {
 
           <Chapter id="rewards" tone="dark" className={styles.rewards} />
 
-          <Chapter id="sponsors" tone="copper" className={styles.sponsors} />
+          <Chapter id="sponsors" tone="paper" className={styles.sponsors} />
 
           <Chapter id="faq" tone="dark" className={styles.faq}>
             <div className={styles.referenceLayout}>
@@ -647,7 +599,7 @@ export default function SustainabilityHackathon() {
 
           <Chapter
             id="registration"
-            tone="dark"
+            tone="paper"
             className={styles.registration}
           >
             <div className={styles.registrationLayout}>
