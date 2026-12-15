@@ -1,6 +1,6 @@
 # Sustainability Hackathon registration
 
-The registration page lives at `/sustainabilityhackathon/register`. Register always opens the form. Until both bridge settings pass format checks, visitors can test all four steps with sample data. Finish test validates locally without submitting. The API rejects unconfigured submissions. Rebuild after changing settings. Leave the interest form and its deployment untouched.
+The registration page lives at `/sustainabilityhackathon/register`. Register always opens the form. Each valid submission calls the API. Only a confirmed Google Forms save displays success. If the bridge is unavailable, the form keeps answers in the current tab for a manual retry. In Google Forms → Responses, check that the Sheets icon opens the intended registration spreadsheet. Rebuild after changing settings. Leave the interest form and its deployment untouched.
 
 ## 1. Connect the new Google Form
 

@@ -9,7 +9,7 @@ function cleanSetting(name, raw) {
   return value.replace(/^(['"])(.*)\1$/, "$2").trim();
 }
 
-export function registrationStatus() {
+export function registrationConfig() {
   const url = cleanSetting(
     "SUSTAINABILITY_REGISTRATION_BRIDGE_URL",
     process.env.SUSTAINABILITY_REGISTRATION_BRIDGE_URL,
@@ -28,11 +28,7 @@ export function registrationStatus() {
       secret: !secret ? "missing" : validSecret ? "ok" : "invalid",
     };
     console.error("[registration] Check production bridge settings", problems);
-    return { settings: null, problems };
+    return null;
   }
-  return { settings: { endpoint, secret }, problems: null };
-}
-
-export function registrationConfig() {
-  return registrationStatus().settings;
+  return { endpoint, secret };
 }

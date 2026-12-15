@@ -2,14 +2,8 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { registration, stages } from "~/lib/registration";
-import { registrationStatus } from "~/lib/registration-config";
 import theme from "~/styles/sustainabilityhackathon.module.css";
 import css from "~/styles/registration.module.css";
-
-export function getServerSideProps() {
-  const { settings, problems } = registrationStatus();
-  return { props: { canSubmit: Boolean(settings), problems } };
-}
 
 type Key = keyof typeof registration.shape;
 const steps: { title: string; keys: Key[] }[] = [
@@ -51,18 +45,18 @@ const hints: Partial<Record<Key, string>> = {
 // Add the public scheduling link here when intake slots are available.
 const bookingUrl = "";
 
-export default function Register({ canSubmit }: { canSubmit: boolean }) {
+export default function Register() {
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Record<string, string | boolean>>({});
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState(false);
+  const [failure, setFailure] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const current = steps[step]!;
   function move(index: number) {
     setErrors({});
-    setFailure(false);
+    setFailure("");
     setStep(index);
     requestAnimationFrame(() => title.current?.focus());
   }
@@ -90,23 +84,26 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
       return;
     }
     if (!parsed.success) return;
-    if (!canSubmit) {
-      setSubmitted(true);
-      setValues({});
-      move(0);
-      return;
-    }
     setBusy(true);
-    setFailure(false);
+    setFailure("");
     try {
       const response = await fetch("/api/sustainability-registration", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
+      if (!response.ok) {
+        setFailure(
+          response.status === 503
+            ? "Registration configuration error"
+            : response.status === 502
+              ? "Google Forms submission error"
+              : "Registration request error",
+        );
+        return;
+      }
       const result: unknown = await response.json();
       if (
-        !response.ok ||
         !result ||
         typeof result !== "object" ||
         !("ok" in result) ||
@@ -117,7 +114,7 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
       setValues({});
       move(0);
     } catch {
-      setFailure(true);
+      setFailure("Registration connection error");
     } finally {
       setBusy(false);
     }
@@ -140,12 +137,6 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
           </p>
         </aside>
         <section>
-          {!canSubmit && (
-            <p role="status">
-              <strong>Test mode.</strong> Use sample answers only. Registration
-              is temporarily unavailable. Nothing will be sent or saved.
-            </p>
-          )}
           {!submitted && (
             <>
               <p>Step {step + 1} of 4</p>
@@ -155,26 +146,9 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
             </>
           )}
           <h2 tabIndex={-1} ref={title}>
-            {submitted
-              ? canSubmit
-                ? "Registration received"
-                : "Test complete"
-              : current.title}
+            {submitted ? "Registration received" : current.title}
           </h2>
-          {submitted && !canSubmit ? (
-            <>
-              <p>
-                Your answers passed validation. No registration was submitted.
-              </p>
-              <button
-                type="button"
-                className={theme.button}
-                onClick={() => setSubmitted(false)}
-              >
-                Start again
-              </button>
-            </>
-          ) : submitted ? (
+          {submitted ? (
             <>
               <p>
                 Thank you for registering for the Sustainability Hackathon.{" "}
@@ -330,8 +304,8 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
               })}
               {failure && (
                 <strong role="alert">
-                  We couldn’t confirm your registration. Your answers are still
-                  here. Please try again later.
+                  {failure}. Please try again later. Your answers are still
+                  here.
                 </strong>
               )}
               <footer>
@@ -348,9 +322,7 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
                   {busy
                     ? "Submitting…"
                     : step === 3
-                      ? canSubmit
-                        ? "Submit registration"
-                        : "Finish test"
+                      ? "Submit registration"
                       : "Continue →"}
                 </button>
               </footer>
