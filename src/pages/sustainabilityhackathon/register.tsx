@@ -152,12 +152,16 @@ export default function Register() {
                 Thank you for registering for the Sustainability Hackathon.{" "}
                 {bookingUrl
                   ? "Choose a time for your intake interview."
-                  : "We’ll email you about scheduling your intake interview."}
+                  : "Interview scheduling is coming soon."}
               </p>
-              {bookingUrl && (
+              {bookingUrl ? (
                 <a className={theme.button} href={bookingUrl}>
                   Schedule your intake interview →
                 </a>
+              ) : (
+                <button type="button" className={theme.button} disabled>
+                  Schedule your intake interview
+                </button>
               )}
             </>
           ) : (

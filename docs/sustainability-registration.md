@@ -30,5 +30,5 @@ The registration page lives at `/sustainabilityhackathon/register`. Until both b
 1. Visit /sustainabilityhackathon and select Register. Use a clearly labeled test project and an email you control.
 2. Check the agreement and privacy links, then submit once if you agree. This writes a real response.
 3. Verify the confirmation and check Google Forms → Responses → Individual for the expense lines and agreement.
-4. Until scheduling is enabled, admins must follow up with registrants by email. The website does not send automated email.
+4. Confirm the scheduling button is disabled until a link is available. No email is sent.
 5. When ready, set bookingUrl in src/pages/sustainabilityhackathon/register.tsx to the public event link, redeploy and test the scheduling button.
