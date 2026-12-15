@@ -42,8 +42,7 @@ const hints: Partial<Record<Key, string>> = {
     "How much would you and your team need to earn each month to continue this work? Include yourself.",
   goal: "Add operating costs and human costs. We’ll review your estimate during the interview.",
 };
-// Add the public scheduling link here when intake slots are available.
-const bookingUrl = "";
+const bookingUrl = "https://calendar.app.google/rDq3c2bFARsbRfc4A";
 
 export default function Register() {
   const [step, setStep] = useState(0);
@@ -152,19 +151,20 @@ export default function Register() {
             <>
               <p>
                 Thank you for registering for the Sustainability Hackathon.{" "}
-                {bookingUrl
-                  ? "Choose a time for your intake interview."
-                  : "Interview scheduling is coming soon."}
+                Choose a time for your intake interview.
               </p>
-              {bookingUrl ? (
-                <a className={theme.button} href={bookingUrl}>
-                  Schedule your intake interview →
-                </a>
-              ) : (
-                <button type="button" className={theme.button} disabled>
-                  Schedule your intake interview
-                </button>
-              )}
+              <p>
+                Once your appointment is booked, we’ll email you the Zoom link
+                separately.
+              </p>
+              <a
+                className={theme.button}
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Schedule your intake interview →
+              </a>
             </>
           ) : (
             <form
