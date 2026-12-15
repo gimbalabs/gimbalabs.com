@@ -394,7 +394,7 @@ export default function SustainabilityHackathon() {
               </nav>
             </details>
             <a
-              href="#registration"
+              href={sustainabilityHackathonLinks.registration ?? "#registration"}
               className={styles.headerRegister}
               aria-current={current === "registration" ? "location" : undefined}
             >
@@ -430,7 +430,7 @@ export default function SustainabilityHackathon() {
                 teams
               </p>
               <div className={styles.heroActions}>
-                <a href="#registration" className={styles.button}>
+                <a href={sustainabilityHackathonLinks.registration ?? "#registration"} className={styles.button}>
                   Register to participate
                 </a>
                 <a className={styles.textLink} href="#overview">
@@ -684,7 +684,7 @@ export default function SustainabilityHackathon() {
             </p>
           </div>
           <nav aria-label="Footer">
-            <a href="#registration">Registration</a>
+            <a href={sustainabilityHackathonLinks.registration ?? "#registration"}>Registration</a>
             <a href="#overview">Overview</a>
             <a href="#timeline">Timeline</a>
             <a href="#rules">Rules</a>

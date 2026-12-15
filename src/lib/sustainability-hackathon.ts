@@ -5,7 +5,10 @@ export const sustainabilityHackathonLinks: {
   sponsorship: string | null;
   repository: string;
 } = {
-  registration: null,
+  registration:
+    process.env.REGISTRATION_OPEN === "true"
+      ? "/sustainabilityhackathon/register"
+      : null,
   sponsorship: null,
   repository: "https://github.com/gimbalabs/sustainability-hackathon",
 };
