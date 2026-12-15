@@ -2,13 +2,13 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { registration, stages } from "~/lib/registration";
-import { registrationConfig } from "~/lib/registration-config";
+import { registrationStatus } from "~/lib/registration-config";
 import theme from "~/styles/sustainabilityhackathon.module.css";
 import css from "~/styles/registration.module.css";
 
 export function getServerSideProps() {
-  const settings = registrationConfig();
-  return { props: { canSubmit: Boolean(settings) } };
+  const { settings, problems } = registrationStatus();
+  return { props: { canSubmit: Boolean(settings), problems } };
 }
 
 type Key = keyof typeof registration.shape;
@@ -68,10 +68,6 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
   }
   async function advance() {
     if (busy) return;
-    if (!canSubmit) {
-      if (step < steps.length - 1) move(step + 1);
-      return;
-    }
     const data = Object.fromEntries(
       Object.keys(labels).map((key) => [key, values[key] ?? ""]),
     );
@@ -94,6 +90,12 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
       return;
     }
     if (!parsed.success) return;
+    if (!canSubmit) {
+      setSubmitted(true);
+      setValues({});
+      move(0);
+      return;
+    }
     setBusy(true);
     setFailure(false);
     try {
@@ -140,9 +142,8 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
         <section>
           {!canSubmit && (
             <p role="status">
-              <strong>Preview only.</strong> Submissions are temporarily paused.
-              You can review the questions, but please wait to enter personal or
-              financial details.
+              <strong>Test mode.</strong> Use sample answers only. Registration
+              is temporarily unavailable. Nothing will be sent or saved.
             </p>
           )}
           {!submitted && (
@@ -154,9 +155,26 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
             </>
           )}
           <h2 tabIndex={-1} ref={title}>
-            {submitted ? "Registration received" : current.title}
+            {submitted
+              ? canSubmit
+                ? "Registration received"
+                : "Test complete"
+              : current.title}
           </h2>
-          {submitted ? (
+          {submitted && !canSubmit ? (
+            <>
+              <p>
+                Your answers passed validation. No registration was submitted.
+              </p>
+              <button
+                type="button"
+                className={theme.button}
+                onClick={() => setSubmitted(false)}
+              >
+                Start again
+              </button>
+            </>
+          ) : submitted ? (
             <>
               <p>
                 Thank you for registering for the Sustainability Hackathon.{" "}
@@ -210,7 +228,7 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
                   id: key,
                   name: key,
                   required,
-                  disabled: busy || !canSubmit,
+                  disabled: busy,
                   "aria-invalid": !!errors[key],
                   "aria-describedby": key + "-info",
                 };
@@ -326,15 +344,13 @@ export default function Register({ canSubmit }: { canSubmit: boolean }) {
                     Back
                   </button>
                 )}
-                <button
-                  className={theme.button}
-                  type="submit"
-                  disabled={busy || (!canSubmit && step === steps.length - 1)}
-                >
+                <button className={theme.button} type="submit" disabled={busy}>
                   {busy
                     ? "Submitting…"
                     : step === 3
-                      ? "Submit registration"
+                      ? canSubmit
+                        ? "Submit registration"
+                        : "Finish test"
                       : "Continue →"}
                 </button>
               </footer>
