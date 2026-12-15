@@ -15,7 +15,8 @@
   padding-bottom: 74%;
 }
 .layout aside a,
-.layout li a {
+.layout label a,
+.layout section a {
   text-decoration: underline;
 }
 .layout h1,

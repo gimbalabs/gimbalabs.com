@@ -44,7 +44,7 @@ export default async function handler(
       "ok" in result &&
       result.ok === true
     )
-      return res.status(200).json({ ok: true, booking: settings.booking });
+      return res.status(200).json({ ok: true });
   } catch {
     // Never log participant details or bridge credentials.
   }

@@ -1,6 +1,6 @@
 # Sustainability Hackathon registration
 
-The registration page lives at `/sustainabilityhackathon/register`. Until all four settings are valid, the page returns 404, the API rejects submissions and the landing page keeps its registration notice. Rebuild after changing settings. Leave the interest form and its deployment untouched.
+The registration page lives at `/sustainabilityhackathon/register`. Until both bridge settings are valid, the page returns 404, the API rejects submissions and the landing page keeps its registration notice. Rebuild after changing settings. Leave the interest form and its deployment untouched.
 
 ## 1. Connect the new Google Form
 
@@ -22,19 +22,13 @@ The registration page lives at `/sustainabilityhackathon/register`. Until all fo
 | --- | --- |
 | SUSTAINABILITY_REGISTRATION_BRIDGE_URL | New /exec URL |
 | SUSTAINABILITY_REGISTRATION_BRIDGE_SECRET | New BRIDGE_SECRET |
-| SUSTAINABILITY_PRIVACY_URL | Public HTTPS link to the applicable privacy policy |
-| SUSTAINABILITY_BOOKING_URL | Public HTTPS scheduling link, once ready |
 
-3. Leave the booking variable unset in Production until launch. Confirm the privacy link opens without signing in. The agreement links to this policy and to the hackathon rules.
-4. Deploy the updated website code to Preview through the project's Git integration. For an early test only, use https://example.org/ as the booking value in Preview. Never use that placeholder in Production. Redeploy after changing any value.
+3. Deploy after setting both variables. This opens registration. To pause submissions, turn off responses in Google Forms.
 
-## 3. Connect scheduling and verify
+## 3. Verify registration
 
-1. Create a scheduling event that requires both admins to be available. Each admin should connect their calendar and set availability. If either admin can run an interview alone, choose a scheduling mode that assigns one available host instead.
-2. Copy the participant booking link. Open it signed out and check the time zone and slots against both calendars.
-3. Set SUSTAINABILITY_BOOKING_URL in Preview to that link and redeploy. Visit the preview's /sustainabilityhackathon page and select **Register**.
-4. Use a clearly labeled test project and an email you control. Try Back and Continue. Enter two expenses on separate lines and leave optional fields blank. Review the rules and privacy links. Submit once if you agree.
-5. In Google Forms → **Responses → Individual**, verify a single response with both expense lines, human costs, project stage and **Yes**. On the confirmation screen click **Schedule your intake interview** and verify the correct event opens. A test submission writes a real response to the connected form.
-6. Set all four Production values, deploy the tested code to Production and check the Register link on gimbalabs.com/sustainabilityhackathon. To pause intake, remove the booking value and redeploy. For an immediate stop, also pause responses in Google Forms.
-
-References: [Apps Script web apps](https://developers.google.com/apps-script/guides/web) · [Vercel environment settings](https://vercel.com/docs/environment-variables/managing-environment-variables)
+1. Visit /sustainabilityhackathon and select Register. Use a clearly labeled test project and an email you control.
+2. Check the agreement and privacy links, then submit once if you agree. This writes a real response.
+3. Verify the confirmation and check Google Forms → Responses → Individual for the expense lines and agreement.
+4. Until scheduling is enabled, admins must follow up with registrants by email. The website does not send automated email.
+5. When ready, set bookingUrl in src/pages/sustainabilityhackathon/register.tsx to the public event link, redeploy and test the scheduling button.

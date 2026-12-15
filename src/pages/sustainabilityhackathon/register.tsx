@@ -9,7 +9,7 @@ import css from "~/styles/registration.module.css";
 export function getServerSideProps() {
   const settings = registrationConfig();
   if (!settings) return { notFound: true };
-  return { props: { privacy: settings.privacy } };
+  return { props: {} };
 }
 
 type Key = keyof typeof registration.shape;
@@ -38,7 +38,7 @@ const labels: Record<Key, string> = {
   human: "Monthly human costs",
   goal: "Monthly sustainability goal",
   challenges: "What is preventing you from reaching this goal?",
-  agreement: "I have read and agree to all five statements.",
+  agreement: "I have read and agree to the",
 };
 const hints: Partial<Record<Key, string>> = {
   stage: "A working prototype or product is required for reward eligibility.",
@@ -49,13 +49,16 @@ const hints: Partial<Record<Key, string>> = {
     "How much would you and your team need to earn each month to continue this work? Include yourself.",
   goal: "Add operating costs and human costs. We’ll review your estimate during the interview.",
 };
-export default function Register({ privacy }: { privacy: string }) {
+// Add the public scheduling link here when intake slots are available.
+const bookingUrl = "";
+
+export default function Register() {
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Record<string, string | boolean>>({});
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState(false);
-  const [booking, setBooking] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const current = steps[step]!;
   function move(index: number) {
@@ -102,12 +105,10 @@ export default function Register({ privacy }: { privacy: string }) {
         !result ||
         typeof result !== "object" ||
         !("ok" in result) ||
-        result.ok !== true ||
-        !("booking" in result) ||
-        typeof result.booking !== "string"
+        result.ok !== true
       )
         throw new Error();
-      setBooking(result.booking);
+      setSubmitted(true);
       setValues({});
       move(0);
     } catch {
@@ -129,12 +130,12 @@ export default function Register({ privacy }: { privacy: string }) {
           </Link>
           <h1>Registration</h1>
           <p>
-            Tell us about your project and monthly costs. After registering,
-            you’ll choose a time for your intake interview.
+            Tell us about your project and monthly costs. We’ll review your
+            sustainability goal together during the intake interview.
           </p>
         </aside>
         <section>
-          {!booking && (
+          {!submitted && (
             <>
               <p>Step {step + 1} of 4</p>
               <div className={css.track}>
@@ -143,17 +144,21 @@ export default function Register({ privacy }: { privacy: string }) {
             </>
           )}
           <h2 tabIndex={-1} ref={title}>
-            {booking ? "Registration received" : current.title}
+            {submitted ? "Registration received" : current.title}
           </h2>
-          {booking ? (
+          {submitted ? (
             <>
               <p>
-                Choose a time to review your expenses and agree on a
-                sustainability target with the team.
+                Thank you for registering for the Sustainability Hackathon.{" "}
+                {bookingUrl
+                  ? "Choose a time for your intake interview."
+                  : "We’ll email you about scheduling your intake interview."}
               </p>
-              <a className={theme.button} href={booking}>
-                Schedule your intake interview →
-              </a>
+              {bookingUrl && (
+                <a className={theme.button} href={bookingUrl}>
+                  Schedule your intake interview →
+                </a>
+              )}
             </>
           ) : (
             <form
@@ -166,17 +171,6 @@ export default function Register({ privacy }: { privacy: string }) {
               {step === 3 ? (
                 <ul>
                   <li>
-                    I have read and agree to the{" "}
-                    <a
-                      href="/sustainabilityhackathon#rules"
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      participation rules
-                    </a>
-                    .
-                  </li>
-                  <li>
                     I understand that I am required to publish a monthly
                     progress post.
                   </li>
@@ -186,13 +180,6 @@ export default function Register({ privacy }: { privacy: string }) {
                   <li>
                     I understand that participation does not guarantee a
                     financial reward.
-                  </li>
-                  <li>
-                    I have read and agree to the{" "}
-                    <a href={privacy} target="_blank" rel="noopener noreferrer">
-                      privacy policy
-                    </a>
-                    .
                   </li>
                 </ul>
               ) : (
@@ -230,6 +217,27 @@ export default function Register({ privacy }: { privacy: string }) {
                         />
                       )}{" "}
                       {labels[key]}
+                      {key === "agreement" && (
+                        <>
+                          {" "}
+                          <a
+                            href="/sustainabilityhackathon#rules"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Participation Agreement
+                          </a>{" "}
+                          and{" "}
+                          <a
+                            href="/sustainabilityhackathon/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Privacy Policy
+                          </a>
+                          .
+                        </>
+                      )}
                       {required ? " *" : ""}
                     </label>
                     <div id={key + "-info"}>
