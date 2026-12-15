@@ -74,9 +74,17 @@ function Destination({
   kind: keyof typeof sustainabilityHackathonLinks;
   children: ReactNode;
 }) {
+  if (kind === "registration")
+    return (
+      <Link
+        className={styles.button}
+        href={sustainabilityHackathonLinks.registration}
+      >
+        {children}
+      </Link>
+    );
   const url = sustainabilityHackathonLinks[kind];
   const unavailable = {
-    registration: "The registration form is not available yet.",
     sponsorship: "Sponsorship contact details are not available yet.",
     repository: "The official repository link is not available yet.",
   };
@@ -394,11 +402,8 @@ export default function SustainabilityHackathon() {
               </nav>
             </details>
             <a
-              href={
-                sustainabilityHackathonLinks.registration ?? "#registration"
-              }
+              href={sustainabilityHackathonLinks.registration}
               className={styles.headerRegister}
-              aria-current={current === "registration" ? "location" : undefined}
             >
               Register
             </a>
@@ -433,9 +438,7 @@ export default function SustainabilityHackathon() {
               </p>
               <div className={styles.heroActions}>
                 <a
-                  href={
-                    sustainabilityHackathonLinks.registration ?? "#registration"
-                  }
+                  href={sustainabilityHackathonLinks.registration}
                   className={styles.button}
                 >
                   Register to participate

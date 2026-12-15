@@ -1,6 +1,6 @@
 # Sustainability Hackathon registration
 
-The registration page lives at `/sustainabilityhackathon/register`. Until both bridge settings are valid, the page returns 404, the API rejects submissions and the landing page keeps its registration notice. Rebuild after changing settings. Leave the interest form and its deployment untouched.
+The registration page lives at `/sustainabilityhackathon/register`. Register always opens the form. Until both bridge settings pass format checks, visitors can review the steps in read-only mode and the API rejects submissions. Rebuild after changing settings. Leave the interest form and its deployment untouched.
 
 ## 1. Connect the new Google Form
 

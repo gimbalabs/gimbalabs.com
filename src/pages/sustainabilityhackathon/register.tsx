@@ -8,8 +8,7 @@ import css from "~/styles/registration.module.css";
 
 export function getServerSideProps() {
   const settings = registrationConfig();
-  if (!settings) return { notFound: true };
-  return { props: {} };
+  return { props: { canSubmit: Boolean(settings) } };
 }
 
 type Key = keyof typeof registration.shape;
@@ -52,7 +51,7 @@ const hints: Partial<Record<Key, string>> = {
 // Add the public scheduling link here when intake slots are available.
 const bookingUrl = "";
 
-export default function Register() {
+export default function Register({ canSubmit }: { canSubmit: boolean }) {
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Record<string, string | boolean>>({});
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
@@ -69,6 +68,10 @@ export default function Register() {
   }
   async function advance() {
     if (busy) return;
+    if (!canSubmit) {
+      if (step < steps.length - 1) move(step + 1);
+      return;
+    }
     const data = Object.fromEntries(
       Object.keys(labels).map((key) => [key, values[key] ?? ""]),
     );
@@ -135,6 +138,13 @@ export default function Register() {
           </p>
         </aside>
         <section>
+          {!canSubmit && (
+            <p role="status">
+              <strong>Preview only.</strong> Submissions are temporarily paused.
+              You can review the questions, but please wait to enter personal or
+              financial details.
+            </p>
+          )}
           {!submitted && (
             <>
               <p>Step {step + 1} of 4</p>
@@ -200,7 +210,7 @@ export default function Register() {
                   id: key,
                   name: key,
                   required,
-                  disabled: busy,
+                  disabled: busy || !canSubmit,
                   "aria-invalid": !!errors[key],
                   "aria-describedby": key + "-info",
                 };
@@ -316,7 +326,11 @@ export default function Register() {
                     Back
                   </button>
                 )}
-                <button className={theme.button} type="submit" disabled={busy}>
+                <button
+                  className={theme.button}
+                  type="submit"
+                  disabled={busy || (!canSubmit && step === steps.length - 1)}
+                >
                   {busy
                     ? "Submitting…"
                     : step === 3
