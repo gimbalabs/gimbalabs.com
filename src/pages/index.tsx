@@ -49,8 +49,8 @@ export default function Home() {
                   <ul className="mt-3 flex flex-col items-start gap-2 text-base text-white sm:text-lg">
                     <li>
                       <Link
-                        href="/sustainability-hackathon-interest"
-                        className="inline-flex items-center gap-2 rounded-md border border-amber-300/80 bg-amber-300/10 px-3 py-2 text-amber-100 transition hover:border-amber-200 hover:bg-amber-300/20 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200"
+                        href="/sustainabilityhackathon"
+                        className="group inline-flex items-center gap-2 rounded-md border border-amber-300/80 bg-amber-300/10 px-3 py-2 text-amber-100 transition hover:border-amber-200 hover:bg-amber-300/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200"
                       >
                         <span
                           aria-hidden="true"
@@ -58,7 +58,14 @@ export default function Home() {
                         >
                           🌱
                         </span>
-                        <span>Sustainability Hackathon interest form</span>
+                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="group-hover:underline">
+                            Sustainability Hackathon
+                          </span>
+                          <span className="registration-shine rounded-full bg-amber-300 px-2 py-1 text-[10px] leading-tight font-bold tracking-wide whitespace-nowrap text-[#030b2e] uppercase">
+                            Registrations open
+                          </span>
+                        </span>
                       </Link>
                     </li>
                     <li>
@@ -393,6 +400,30 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <style jsx>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .registration-shine {
+            background-image: linear-gradient(
+              110deg,
+              transparent 40%,
+              rgb(255 255 255 / 75%) 50%,
+              transparent 60%
+            );
+            background-size: 220% 100%;
+            animation: registration-shine 4s ease-in-out infinite;
+          }
+
+          @keyframes registration-shine {
+            from {
+              background-position: 100% 0;
+            }
+            30%,
+            to {
+              background-position: 0 0;
+            }
+          }
+        }
+      `}</style>
     </>
   );
 }
