@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import { enoughCss } from "~/components/sustainability-hackathon/enoughCss";
 import { useEnoughInteractions } from "~/components/sustainability-hackathon/useEnoughInteractions";
-import { InterestForm } from "~/components/sustainability-hackathon/InterestForm";
 
 // Layout, copy, SVGs, and tokens come from the approved registration reference.
 export default function SustainabilityHackathonInterest() {
@@ -13,10 +12,10 @@ export default function SustainabilityHackathonInterest() {
   return (
     <>
       <Head>
-        <title>Sustainability Hackathon · Show interest · Gimbalabs</title>
+        <title>Sustainability Hackathon · Registrations open · Gimbalabs</title>
         <meta
           name="description"
-          content="Show interest in the Gimbalabs Sustainability Hackathon, a six-month cohort for activities that need financial support to keep going."
+          content="Register for the Gimbalabs Sustainability Hackathon, a six-month cohort for activities that need financial support to keep going."
         />
         <link
           rel="canonical"
@@ -24,7 +23,7 @@ export default function SustainabilityHackathonInterest() {
         />
         <meta
           property="og:title"
-          content="Sustainability Hackathon · Show interest"
+          content="Sustainability Hackathon · Registrations open"
         />
         <meta
           property="og:description"
@@ -80,7 +79,7 @@ export default function SustainabilityHackathonInterest() {
             </p>
             <a className="jump" href="#interest">
               <span className="text-backing">
-                Show interest <span aria-hidden="true">↓</span>
+                Register <span aria-hidden="true">↓</span>
               </span>
             </a>
           </header>
@@ -125,12 +124,15 @@ export default function SustainabilityHackathonInterest() {
               id="interest"
               aria-labelledby="interest-title"
             >
-              <h2 id="interest-title">Show interest</h2>
-              <p>We’ll email you as soon as registration opens.</p>
-              <InterestForm />
-              <p className="hint" id="interest-note">
-                Expressing interest doesn’t reserve a team place.
+              <span className="registration-shine">Registrations open</span>
+              <h2 id="interest-title">Ready to join?</h2>
+              <p>
+                Visit the Sustainability Hackathon page to explore the programme
+                and register solo or with your team.
               </p>
+              <Link className="primary cut" href="/sustainabilityhackathon">
+                Explore &amp; register <span aria-hidden="true">→</span>
+              </Link>
             </section>
 
             <section
@@ -285,6 +287,42 @@ export default function SustainabilityHackathonInterest() {
           </footer>
         </main>
       </div>
+      <style jsx>{`
+        .registration-shine {
+          display: inline-block;
+          margin-bottom: 16px;
+          border-radius: 999px;
+          padding: 6px 12px;
+          background-color: var(--color-amber-300, #ffd230);
+          color: #030b2e;
+          font: bold 12px/1.25 sans-serif;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .registration-shine {
+            background-image: linear-gradient(
+              110deg,
+              transparent 40%,
+              rgb(255 255 255 / 75%) 50%,
+              transparent 60%
+            );
+            background-size: 220% 100%;
+            animation: registration-shine 4s ease-in-out infinite;
+          }
+
+          @keyframes registration-shine {
+            from {
+              background-position: 100% 0;
+            }
+            30%,
+            to {
+              background-position: 0 0;
+            }
+          }
+        }
+      `}</style>
       <style jsx global>
         {enoughCss}
       </style>
