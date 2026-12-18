@@ -14,6 +14,10 @@
   align-self: start;
   padding-bottom: 74%;
 }
+.layout aside .privacyNotice {
+  margin-top: 1lh;
+  font-size: 1rem;
+}
 .layout aside a,
 .layout label a,
 .layout section a {

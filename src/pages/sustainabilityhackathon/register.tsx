@@ -134,6 +134,17 @@ export default function Register() {
             Tell us about your project and monthly costs. We’ll review your
             sustainability goal together during the intake interview.
           </p>
+          <p className={css.privacyNotice}>
+            Learn how we handle your information in our{" "}
+            <a
+              href="/sustainabilityhackathon/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy Policy
+            </a>
+            .
+          </p>
         </aside>
         <section>
           {!submitted && (
